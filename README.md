@@ -5,9 +5,6 @@ Next.js 16, React 19, Tailwind 4, Motion (ex Framer Motion), GSAP, Three.js. Fra
     npm install
     npm run dev
 
-Au premier lancement, un script tente de récupérer les quatre PDF qui ne sont pas dans le dépôt (états financiers 2021 à 2023, rapport ESG).
-S'il n'y arrive pas, dépose-les dans `public/pdf/` sous le nom indiqué. En attendant, leur page propose de demander le document.
-
 ## Où modifier quoi
 
 | Besoin | Fichier |
@@ -39,6 +36,15 @@ Une clé absente de `en.ts` bloque la compilation.
 - Entre deux pages : barre orange en haut, puis silhouette de page si l'attente dure.
 - GSAP : entrée du hero, parallaxe des photos, rail des formations, barres des comptes. Motion : changements d'état. Three.js : le globe, chargé à la demande.
 - Tout s'arrête si le visiteur a demandé moins d'animations.
+
+## Documents
+
+`/documents` présente les sept documents téléchargeables du site officiel. Leurs adresses sont les mêmes que sur aveni-re.com.
+Pour en ajouter ou en remplacer un :
+
+1. le PDF dans `public/pdf/<slug>.pdf`, et sa ligne dans `DOCUMENTS` (`src/content/site.ts`) ;
+2. son titre dans `documents.liste` (`src/i18n/fr.ts` et `en.ts`) ;
+3. ses pages en images dans `public/pdf/pages/<slug>/1.webp`, `2.webp`… (1100 px de large). Elles servent de couverture et de lecteur sur téléphone. Sans elles, le lecteur du navigateur prend le relais.
 
 ## Photos
 

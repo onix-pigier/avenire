@@ -11,7 +11,7 @@ export default async function Engagements({ params }: Parametres) {
   const l = await langueDe(params), d = dico(l), t = d.engagements;
   return (<>
     <Donnees d={ariane(l, [d.commun.menu.engagements, '/engagements'])} />
-    <TetePage photo="cacao" cadrage="72% 45%" titre={t.titre} intro={t.intro} action={<Bouton href="/finances/documents/rapport-esg-2024" ton="principal">{t.rapport}</Bouton>} />
+    <TetePage photo="cacao" cadrage="72% 45%" titre={t.titre} intro={t.intro} action={<Bouton href="/documents/rapport-esg-2024" ton="principal">{t.rapport}</Bouton>} />
     <section className="cadre section"><TeteSection titre={t.environnement} /><Bento><Chiffre bleu c={t.planteurs} className="lg:col-span-5" /><Chiffre c={t.portefeuille} className="lg:col-span-3" /><Tuile fond="clair" icone="globe" titre={t.empreinte[0]} texte={t.empreinte[1]} className="sm:col-span-6 lg:col-span-4" /></Bento></section>
     <section className="cadre section"><TeteSection titre={t.social} /><Bento>
       <Tuile href="/actualites/ecole-oestrem-renovee" titre={t.ecole[0]} texte={t.ecole[1]} suite={t.ecole[2]} className="min-h-80 sm:col-span-6 max-lg:pb-58 lg:col-span-6 lg:pr-[50%]"><div className="absolute inset-x-3 bottom-3 h-48 overflow-hidden rounded-[20px] lg:inset-y-3 lg:left-auto lg:h-auto lg:w-[45%]"><Photo nom="formation" tailles="(min-width:1024px) 25vw, 100vw" cadrage="30% 50%" /></div></Tuile>

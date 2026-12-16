@@ -2,12 +2,11 @@
   "name": "aveni-re",
   "version": "0.1.0",
   "private": true,
-  "engines": { "node": ">=20.9" },
+  "engines": {
+    "node": ">=20.9"
+  },
   "scripts": {
-    "assets": "node scripts/assets.mjs",
-    "predev": "node scripts/assets.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/assets.mjs",
     "build": "next build",
     "start": "next start"
   },

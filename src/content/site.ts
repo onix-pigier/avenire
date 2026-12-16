@@ -85,7 +85,18 @@ export const CAPITAL = [
   { cle: 'particuliers', part: 8, couleur: 'var(--color-gris)' },
 ] as const;
 
-export const DOCUMENTS = ['notation', 'etats-financiers-2023', 'etats-financiers-2022', 'etats-financiers-2021', 'rapport-esg-2024', 'depliant-fr', 'depliant-en'] as const;
+// Les sept documents téléchargeables d'aveni-re.com, aux mêmes adresses (/documents/...). Fichiers : public/pdf/<slug>.pdf.
+// Pour en ajouter un : le PDF, une ligne ici, son titre dans src/i18n (documents.liste). Les images de pages sont facultatives (voir le README).
+export const DOCUMENTS = [
+  { slug: 'depliant-fr', genre: 'presentation', langue: 'fr', pages: 6, couverture: 1 },
+  { slug: 'depliant-en', genre: 'presentation', langue: 'en', pages: 6, couverture: 1 },
+  { slug: 'notation', genre: 'notation', langue: 'fr', pages: 1, couverture: 1 },
+  { slug: 'rapport-esg-2024', genre: 'rse', langue: 'fr', pages: 18, couverture: 1 },
+  { slug: 'etats-financiers-2023', genre: 'comptes', langue: 'fr', pages: 6, couverture: 2 },
+  { slug: 'etats-financiers-2022', genre: 'comptes', langue: 'fr', pages: 13, couverture: 2 },
+  { slug: 'etats-financiers-2021', genre: 'comptes', langue: 'fr', pages: 6, couverture: 2 },
+] as const;
+export type Document = (typeof DOCUMENTS)[number];
 
 export const NOTATION = { court: 'A2', long: 'A-' };
 

@@ -10,7 +10,7 @@ export function Pied({ l }: { l: Langue }) {
   const t = dico(l), m = t.commun.menu, p = t.pied;
   const colonnes = [
     { titre: p.metier, liens: [[m.souscription, '/souscription'], [m.assistance, '/assistance-technique'], [m.drones, '/drones'], [m.contact, '/contact']] },
-    { titre: p.compagnie, liens: [[m.apropos, '/a-propos'], [p.fondateur, '/a-propos/mot-du-fondateur'], [p.gouvernance, '/a-propos/gouvernance'], [m.finances, '/finances'], [m.engagements, '/engagements'], [m.actualites, '/actualites']] },
+    { titre: p.compagnie, liens: [[m.apropos, '/a-propos'], [p.fondateur, '/a-propos/mot-du-fondateur'], [p.gouvernance, '/a-propos/gouvernance'], [m.finances, '/finances'], [m.documents, '/documents'], [m.engagements, '/engagements'], [m.actualites, '/actualites']] },
   ];
   return (
     <footer className="sombre mx-2 mb-2 mt-[clamp(64px,7.4vw,116px)] overflow-hidden rounded-panneau bg-bleu sm:mx-3 sm:mb-3">
