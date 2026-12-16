@@ -6,40 +6,52 @@
   --color-nuit: #071d49;
   --color-cobalt: #1b448f;    /* éléments posés sur le bleu */
   --color-orange: #eb6d32;
-  --color-fond: #f4f6f9;      /* gris très clair des tuiles */
-  --color-clair: #e6ecf6;     /* états actifs et pastilles */
-  --color-trait: #d9dfe9;
+  --color-fond: #f3f6fb;      /* gris bleuté des tuiles */
+  --color-clair: #dfe8f8;     /* états actifs et pastilles */
+  --color-trait: #d5dce8;
   --color-encre: #14203a;
-  --color-gris: #515d73;
+  --color-gris: #4d596f;
   --color-ciel: #a9bfe8;
+  --color-brume: #d3def4;     /* texte secondaire sur fond bleu */
 
   --font-sans: "Host Grotesk Variable", system-ui, sans-serif;
-  --radius-tuile: 18px;
-  --radius-panneau: clamp(22px, 2.2vw, 28px);
-  --breakpoint-nav: 1120px;
+  --radius-tuile: clamp(22px, 2vw, 30px);
+  --radius-panneau: clamp(28px, 2.8vw, 42px);
+  --breakpoint-nav: 1280px;
+  --ease-ressort: cubic-bezier(.3, 1.35, .5, 1);
+  --ease-calme: cubic-bezier(.6, 0, .1, 1);
+  --animate-attente: attente 1.4s ease-in-out infinite;
+
+  @keyframes attente { 50% { opacity: .45; } }
 }
 
 @layer base {
   :root { --survol: var(--color-bleu); --survol-texte: #fff; --anneau: var(--color-bleu); }
-  html { color-scheme: light; scroll-padding-top: 92px; }
-  body { @apply bg-white font-sans text-base leading-normal text-encre antialiased; overflow-x: clip; }
+  html { color-scheme: light; scroll-padding-top: 120px; }
+  body { @apply bg-white font-sans text-[17px] leading-normal text-encre antialiased; overflow-x: clip; }
   button { cursor: pointer; }
   :focus-visible { outline: 3px solid var(--anneau); outline-offset: 3px; }
-  summary::-webkit-details-marker { display: none; }
+  ::selection { background: var(--color-orange); color: var(--color-nuit); }
 }
 
 /* Échelle de titres */
-@utility t-page { font-size: clamp(30px, 3.5vw, 48px); font-weight: 600; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; }
-@utility t-1 { font-size: clamp(25px, 2.5vw, 34px); font-weight: 600; letter-spacing: -.025em; line-height: 1.14; text-wrap: balance; }
-@utility t-2 { font-size: clamp(18px, 1.4vw, 20px); font-weight: 600; letter-spacing: -.015em; line-height: 1.25; text-wrap: balance; }
-@utility t-num { font-size: clamp(34px, 3.2vw, 44px); font-weight: 600; letter-spacing: -.04em; line-height: 1; }
-@utility cadre { padding-inline: max(16px, calc((100vw - 1200px) / 2)); }
-@utility section { padding-top: clamp(40px, 5vw, 68px); }
+@utility t-hero { font-size: clamp(44px, 6.3vw, 112px); font-weight: 580; letter-spacing: -.05em; line-height: .95; }
+@utility t-page { font-size: clamp(34px, 4.1vw, 64px); font-weight: 580; letter-spacing: -.04em; line-height: 1.02; text-wrap: balance; }
+@utility t-1 { font-size: clamp(30px, 3.7vw, 56px); font-weight: 580; letter-spacing: -.038em; line-height: 1.04; text-wrap: balance; }
+@utility t-2 { font-size: clamp(21px, 1.75vw, 27px); font-weight: 580; letter-spacing: -.025em; line-height: 1.14; text-wrap: balance; }
+@utility t-num { font-size: clamp(44px, 4.8vw, 76px); font-weight: 580; letter-spacing: -.055em; line-height: .95; }
+@utility cadre { padding-inline: max(16px, calc((100vw - 1360px) / 2)); }
+@utility section { padding-top: clamp(64px, 7.4vw, 116px); }
 @utility sans-barre { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
-/* Sur fond bleu, boutons et focus s'inversent. `jour` rétablit les couleurs dans un bloc blanc. */
+/* Sur fond bleu ou photo sombre, boutons et focus s'inversent. `jour` rétablit les couleurs dans un bloc blanc. */
 @utility sombre { --survol: #fff; --survol-texte: var(--color-nuit); --anneau: #fff; color: #fff; }
 @utility jour { --survol: var(--color-bleu); --survol-texte: #fff; --anneau: var(--color-bleu); color: var(--color-encre); }
 
+/* Ouverture : le rideau part tout seul si le JavaScript ne répond pas. `deja` : déjà vu pendant cette visite. */
+#ouverture { animation: rideau .01s 6s forwards; }
+.deja #ouverture { display: none; }
+@keyframes rideau { to { visibility: hidden; } }
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition-duration: 0s !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; }
 }

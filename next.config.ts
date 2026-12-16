@@ -3,6 +3,9 @@ import type { NextConfig } from 'next';
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  images: { formats: ['image/avif', 'image/webp'] },
+  // Le client devinerait la route de /cookies à partir de /[lang] : adresses françaises sans préfixe obligent, on lui interdit de deviner.
+  experimental: { optimisticRouting: false },
   headers: async () => [{
     source: '/:path*',
     headers: [

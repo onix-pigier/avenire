@@ -1,56 +1,64 @@
 # AVENI-RE, refonte
 
-Next.js 16, React 19, Tailwind 4, Motion (ex Framer Motion), GSAP, Three.js.
+Next.js 16, React 19, Tailwind 4, Motion (ex Framer Motion), GSAP, Three.js. Français et anglais.
 
     npm install
     npm run dev
 
-`npm run dev` et `npm run build` copient d'abord le logo, les photos et les PDF depuis aveni-re.com vers `public/`.
-Un fichier déjà présent n'est jamais remplacé : pose le tien sous le même nom pour le changer.
-Tant qu'un fichier manque, le site affiche un dessin ou un texte à la place.
+Au premier lancement, un script tente de récupérer les quatre PDF qui ne sont pas dans le dépôt (états financiers 2021 à 2023, rapport ESG).
+S'il n'y arrive pas, dépose-les dans `public/pdf/` sous le nom indiqué. En attendant, leur page propose de demander le document.
 
 ## Où modifier quoi
 
 | Besoin | Fichier |
 | --- | --- |
-| Textes, capacités, bureaux, direction, chiffres | `src/content/site.ts` |
-| Actualités | `src/content/actualites.ts` |
+| Textes français, textes anglais | `src/i18n/fr.ts`, `src/i18n/en.ts` |
+| Montants, bureaux, direction, comptes, contacts | `src/content/site.ts` |
+| Actualités, dans les deux langues | `src/content/actualites.ts` |
 | Redirections des anciennes adresses | `src/content/anciennes-urls.ts` |
 | Couleurs, rayons, échelle de titres | `src/app/globals.css` (`@theme`) |
-| Boutons, tuiles, en-têtes, icônes | `src/components/ui.tsx` |
-| Illustration du port | `src/components/Scene.tsx` |
-| Globe | `src/components/Globe3D.tsx` |
+| Boutons, tuiles, photos, encoches, en-têtes | `src/components/ui.tsx` |
+| Pages | `src/app/[lang]/(site)/` |
+| Pages d'erreur | `not-found.tsx`, `error.tsx`, `supprimee`, `maintenance` dans `src/app/[lang]/`, puis `src/app/global-error.tsx` et `public/hors-ligne.html` |
+
+## Langues
+
+Le français vit à la racine (`/finances`), l'anglais sous `/en` (`/en/finances`). `src/proxy.ts` fait l'aiguillage.
+Dans le code, on écrit toujours l'adresse française avec `<Lien>` ou `<Bouton>` : le préfixe s'ajoute tout seul.
+Une clé absente de `en.ts` bloque la compilation.
 
 ## Charte
 
 - Bleu du logo en couleur dominante. Orange réservé à l'action principale et aux petits repères, jamais en fond de bloc.
-- Tuiles : `blanc`, `gris` ou `bleu`. Un ou deux blocs bleus par page, pas plus.
-- Boutons : `principal` (orange, un seul par bloc), `secondaire` (contour), `lien`. Au survol, ils passent au bleu, ou au blanc sur fond bleu.
+- La forme signature est l'encoche : la page mord dans la photo, et le titre s'y pose. Pas de dégradé ni de voile sur les photos. Du texte blanc seulement sur une zone naturellement sombre.
+- Boutons : `principal` (orange, un seul par bloc), `contour`, `blanc` sur fond bleu. `LienTexte` pour la troisième place.
 
-## Qui anime quoi
+## Mouvement et chargement
 
-- GSAP : l'arrivée du navire dans le hero et les barres de la page Finances.
-- Motion : les changements d'état (navigation, onglets, accordéon, formulaire, fondu entre pages).
-- Three.js : le globe seulement, chargé à la demande.
+- Écran d'ouverture : une fois par visite, il suit les polices et les images visibles (`Chargement.tsx`).
+- Entre deux pages : barre orange en haut, puis silhouette de page si l'attente dure.
+- GSAP : entrée du hero, parallaxe des photos, rail des formations, barres des comptes. Motion : changements d'état. Three.js : le globe, chargé à la demande.
+- Tout s'arrête si le visiteur a demandé moins d'animations.
 
-Tout s'arrête si le visiteur a demandé moins d'animations.
+## Photos
 
-## Formulaire
+`public/photos/` contient des images d'illustration créées par intelligence artificielle. Elles ne montrent ni les locaux, ni les équipes, ni les clients d'AVENI-RE : à remplacer par de vraies photos, sous le même nom.
+`public/evenements/` contient les photos d'événements publiées par la compagnie.
 
-`POST /api/demande` envoie un e-mail via Resend. Copier `.env.example` en `.env.local` et remplir les trois variables.
-Sans elles, l'API répond que rien n'est parti.
-Les deux API sont limitées par adresse IP, en mémoire : passer à Redis si le site tourne sur plusieurs instances.
+## Variables d'environnement
 
-## Assistant
+| Variable | Effet |
+| --- | --- |
+| `NEXT_PUBLIC_URL` | Adresse publique : adresses canoniques, plan du site, aperçus de partage |
+| `NEXT_PUBLIC_EN_LIGNE=1` | Retire le bandeau « proposition » et autorise l'indexation. Seulement avec l'accord d'AVENI-RE |
+| `MAINTENANCE=1` | Toutes les pages répondent 503 avec la page de maintenance |
+| `RESEND_API_KEY`, `DEMANDE_DE`, `DEMANDE_A` | Envoi du formulaire. Sans elles, l'API répond que rien n'est parti |
+| `ANTHROPIC_API_KEY`, `ASSISTANT_MODELE` | Réponses de l'assistant rédigées par un modèle. Sans clé, recherche dans les textes du site. Ce mode n'a pas encore été testé avec une vraie clé |
 
-Il répond à partir de `src/lib/savoir.ts`, construit depuis `src/content`.
+## Cookies
 
-- Sans clé : recherche par mots-clés, en français, gratuite.
-- Avec `ANTHROPIC_API_KEY` : réponses rédigées par un modèle d’IA, dans la langue de la question, limitées aux mêmes fiches. Si l'API échoue, la recherche prend le relais. Ce mode n'a pas encore été testé avec une vraie clé.
-
-## Mise en ligne
-
-`NEXT_PUBLIC_EN_LIGNE=1` retire le bandeau « proposition » et autorise l'indexation. À faire seulement avec l'accord d'AVENI-RE.
+Un seul cookie du site, `aveni_choix`. YouTube n'est contacté qu'après accord.
+Pour ajouter une mesure d'audience : une clé dans `src/lib/consentement.ts`, une ligne dans `Cookies.tsx`, une ligne dans la page `/cookies`.
 
 ## Contenus
 
