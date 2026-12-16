@@ -17,7 +17,7 @@ function peindre() {
   const c = document.createElement('canvas'); c.width = 4096; c.height = 2048;
   const x = c.getContext('2d')!, trace = geoPath(geoEquirectangular().fitSize([4096, 2048], { type: 'Sphere' }), x);
   x.fillStyle = '#0c2f70'; x.fillRect(0, 0, 4096, 2048);
-  for (const [forme, couleur] of [[terres.reste, '#143f9c'], [terres.couverture, '#8fb1f3'], [terres.cima, '#eb6d32']] as const) { x.beginPath(); trace(forme as unknown as MultiPolygon); x.fillStyle = couleur; x.fill(); }
+  for (const [forme, couleur] of [[terres.reste, '#1b448f'], [terres.couverture, '#a9bfe8'], [terres.cima, '#eb6d32']] as const) { x.beginPath(); trace(forme as unknown as MultiPolygon); x.fillStyle = couleur; x.fill(); }
   x.beginPath(); trace(terres.frontieres as unknown as MultiLineString); x.strokeStyle = '#0c2f70'; x.lineWidth = 4; x.stroke();
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   return t;
@@ -42,7 +42,7 @@ export default function Globe3D({ actif, choisir }: { actif: number; choisir: (i
     globe.add(new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), new THREE.MeshBasicMaterial({ map: texture })));
 
     // Bureaux : pastille + cible de clic plus large, et liaisons depuis Abidjan
-    const blanc = new THREE.MeshBasicMaterial({ color: '#ffffff' }), noir = new THREE.MeshBasicMaterial({ color: '#0a0f1c' }), invisible = new THREE.MeshBasicMaterial({ visible: false });
+    const blanc = new THREE.MeshBasicMaterial({ color: '#ffffff' }), noir = new THREE.MeshBasicMaterial({ color: '#071d49' }), invisible = new THREE.MeshBasicMaterial({ visible: false });
     const cibles: THREE.Mesh[] = [], pastilles = BUREAUX.map((b, i) => {
       const g = new THREE.Group(), p = point(b.lon, b.lat, 1.004); g.position.copy(p); g.lookAt(p.clone().multiplyScalar(2));
       const cible = new THREE.Mesh(new THREE.SphereGeometry(.075, 12, 8), invisible); cible.userData.i = i; cibles.push(cible);
