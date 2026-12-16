@@ -46,6 +46,6 @@ Il répond à partir de `src/lib/savoir.ts`, construit depuis `src/content`.
 
 `NEXT_PUBLIC_EN_LIGNE=1` retire le bandeau « proposition » et autorise l'indexation. À faire seulement avec l'accord d'AVENI-RE.
 
-## Statut
+## Contenus
 
-Proposition indépendante, non commandée et non validée par AVENI-RE. Le nom, le logo, les photos et les textes d’origine leur appartiennent. Le logo, les photos et les PDF ne sont pas dans ce dépôt.
+Le nom, le logo, les photos et les textes d’origine appartiennent à AVENI-RE.
