@@ -1,5 +1,9 @@
+import { DOCUMENTS } from './site';
+
 // Anciennes adresses d'aveni-re.com. Les vraies pages sont redirigées (301), les démos du thème disparaissent (410).
 export const REDIRECTIONS: Record<string, string> = {
+  ...Object.fromEntries(DOCUMENTS.map(d => [`/finances/documents/${d.slug}`, `/documents/${d.slug}`])), // adresse de la première version de la refonte
+  '/finances/documents': '/documents',
   '/groupe': '/a-propos',
   '/groupe/gouvernance': '/a-propos/gouvernance',
   '/groupe/mot-du-fondateur': '/a-propos/mot-du-fondateur',
@@ -26,13 +30,10 @@ export const REDIRECTIONS: Record<string, string> = {
   '/gouvernance-dentreprise': '/a-propos/gouvernance',
   '/communication-financiere': '/finances',
   '/actinnariat': '/finances',
-  '/notation-financiere': '/finances/documents/notation',
-  '/depliant-fr': '/finances/documents/depliant-fr',
-  '/depliant-en': '/finances/documents/depliant-en',
-  '/documents/etats-financiers-2023': '/finances/documents/etats-financiers-2023',
-  '/documents/etats-financiers-2022': '/finances/documents/etats-financiers-2022',
-  '/documents/etats-financiers-2021': '/finances/documents/etats-financiers-2021',
-  '/documents/Rapport-ESG-2024': '/finances/documents/rapport-esg-2024',
+  '/notation-financiere': '/documents/notation',
+  '/depliant-fr': '/documents/depliant-fr',
+  '/depliant-en': '/documents/depliant-en',
+  '/documents/Rapport-ESG-2024': '/documents/rapport-esg-2024',
   '/privacy-policy': '/mentions-legales',
   '/rse': '/engagements',
   '/blog': '/actualites',

@@ -2,7 +2,7 @@
 // `commun` part dans le navigateur, le reste est lu par le serveur seulement.
 export const fr = {
   commun: {
-    menu: { accueil: 'Accueil', souscription: 'Souscription', assistance: 'Assistance', apropos: 'À propos', finances: 'Finances', engagements: 'Engagements', actualites: 'Actualités', drones: 'Assurer un drone', contact: 'Contact' },
+    menu: { accueil: 'Accueil', souscription: 'Souscription', assistance: 'Assistance', apropos: 'À propos', finances: 'Finances', engagements: 'Engagements', actualites: 'Actualités', drones: 'Assurer un drone', documents: 'Documents', contact: 'Contact' },
     nav: { principale: 'Navigation principale', mobile: 'Navigation mobile', autres: 'Autres pages', plus: 'Plus', accueil: 'AVENI-RE, accueil', soumettre: 'Soumettre un risque', soumettreCourt: 'Soumettre', langue: 'Read this page in English', contenu: 'Aller au contenu' },
     chargement: 'Chargement',
     capacite: { label: 'Capacité disponible', choisir: 'Choisir une branche', devise: 'FCFA', voir: 'Voir la capacité', garanties: 'Garanties', modes: 'Modes d’acceptation', detail: 'Détail de la branche' },
@@ -107,7 +107,7 @@ export const fr = {
 
   apropos: {
     seo: 'À propos d’AVENI-RE', description: 'Créée à Abidjan le 25 octobre 2004, AVENI-RE est la première compagnie de réassurance à capitaux privés de la zone CIMA. Histoire, direction et bureaux.',
-    titre: 'À propos d’AVENI-RE', intro: 'Créée à Abidjan le 25 octobre 2004, première compagnie de réassurance à capitaux privés de la zone CIMA.', fondateur: 'Le mot du fondateur', gouvernance: 'Conseil et gouvernance',
+    titre: 'À propos d’AVENI-RE', intro: 'Créée à Abidjan le 25 octobre 2004, première compagnie de réassurance à capitaux privés de la zone CIMA.', fondateur: 'Le mot du fondateur', depliant: 'Lire le dépliant', gouvernance: 'Conseil et gouvernance',
     parcours: 'Vingt ans de réassurance', etapes: [['2004', 'Création de la compagnie à Abidjan, le 25 octobre.'], ['2005', 'Premières participations aux traités de plusieurs compagnies.'], ['2024', '61,3 milliards de FCFA de bilan et premier bilan carbone.'], ['2026', 'Hawa Aw prend la direction générale, le 3 décembre.'], ['2029', 'Horizon du plan stratégique : 22 milliards de FCFA de capital.']],
     forces: 'Ce qui nous distingue', atouts: [['Un actionnariat diversifié', 'Des compagnies d’assurance et de réassurance de renommée internationale.'], ['Un conseil issu du métier', 'Des administrateurs professionnels de l’assurance et de la réassurance.'], ['Une direction pluridisciplinaire', 'Des dirigeants expérimentés, qui connaissent parfaitement les marchés.']],
     direction: 'La direction', roles: { dg: 'Directrice générale', acceptations: 'Acceptations', retrocession: 'Rétrocession', finances: 'Finances et comptabilité', si: 'Systèmes d’information', rh: 'RH et moyens généraux', administration: 'Administration et contentieux' },
@@ -128,8 +128,16 @@ export const fr = {
     compare: '2024 comparé à 2023', comptes: { bilan: 'Total bilan', primes: 'Primes émises brutes', capitaux: 'Capitaux propres', exploitation: 'Résultat d’exploitation', net: 'Résultat net' }, unite: 'millions de FCFA',
     notation: 'Notation Bloomfield', notationTexte: 'Perspective stable. Dernière fiche publiée, valable jusqu’au 31 octobre 2026.', long: 'Long terme', court: 'Court terme',
     actionnariat: 'Actionnariat', actionnariatTexte: '17 549 710 000 FCFA de capital entièrement libéré. Objectif : 22 milliards à l’horizon 2029.', capital: { assureurs: 'Assureurs', investisseurs: 'Investisseurs', reassureurs: 'Réassureurs', particuliers: 'Particuliers' }, anneau: ['17,55', 'Md FCFA'],
-    documentSeo: 'Document d’AVENI-RE, réassureur à Abidjan, à lire en ligne ou à télécharger en PDF.', documents: 'Documents', documentsTexte: 'À lire ici ou à télécharger en PDF.', tous: 'Tous les documents', telecharger: 'Télécharger le PDF', absent: 'Ce document n’est pas disponible pour le moment', absentTexte: 'Demandez-le à notre équipe, elle vous l’enverra par e-mail.', demander: 'Demander le document', pleinEcran: 'Ouvrir en plein écran',
-    liste: { notation: ['Fiche de notation Bloomfield', 'Novembre 2025 à octobre 2026'], 'etats-financiers-2023': ['États financiers 2023', 'Comptes certifiés'], 'etats-financiers-2022': ['États financiers 2022', 'Comptes certifiés'], 'etats-financiers-2021': ['États financiers 2021', 'Comptes certifiés'], 'rapport-esg-2024': ['Rapport ESG 2024', 'Performance environnementale, sociale et de gouvernance'], 'depliant-fr': ['Dépliant de présentation', 'Français'], 'depliant-en': ['Dépliant de présentation', 'Anglais'] },
+    documents: 'Documents financiers', documentsTexte: 'À lire ici ou à télécharger en PDF.', tous: 'Toute la documentation',
+  },
+
+  documents: {
+    seo: 'Documents à télécharger', description: 'Dépliants, fiche de notation Bloomfield, états financiers 2021 à 2023 et rapport ESG 2024 d’AVENI-RE, à lire en ligne ou à télécharger en PDF.', titre: 'Documents', intro: 'Dépliants, notation, comptes et rapport RSE, à lire ici ou à télécharger.',
+    genres: { presentation: 'Présentation', notation: 'Notation', rse: 'RSE', comptes: 'Comptes' }, langues: { fr: 'en français', en: 'en anglais' }, page: 'page', pages: 'pages', mo: 'Mo', ko: 'Ko',
+    lire: 'Lire', telecharger: 'Télécharger', telechargerPdf: 'Télécharger le PDF', pleinEcran: 'Ouvrir en plein écran', tous: 'Tous les documents', autres: 'Autres documents', suffixe: 'Document publié par AVENI-RE, réassureur à Abidjan, à lire en ligne ou à télécharger en PDF.',
+    demande: ['Statuts et chartes de gouvernance', 'Ces documents sont envoyés sur demande.', 'Faire la demande'],
+    absent: 'Ce document n’est pas disponible pour le moment', absentTexte: 'Demandez-le à notre équipe, elle vous l’enverra par e-mail.', demander: 'Demander le document',
+    liste: { 'depliant-fr': ['Dépliant de présentation', 'Édition 2026, en français'], 'depliant-en': ['Dépliant de présentation, anglais', 'Édition 2026, en anglais'], notation: ['Fiche de notation Bloomfield', 'Valable de novembre 2025 à octobre 2026'], 'rapport-esg-2024': ['Rapport ESG 2024', 'Environnement, social et gouvernance'], 'etats-financiers-2023': ['États financiers 2023', 'Comptes annuels et attestation du commissaire aux comptes'], 'etats-financiers-2022': ['États financiers 2022', 'Comptes annuels et attestation du commissaire aux comptes'], 'etats-financiers-2021': ['États financiers 2021', 'Comptes annuels et attestation du commissaire aux comptes'] },
   },
 
   engagements: {

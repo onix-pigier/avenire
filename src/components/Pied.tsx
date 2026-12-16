@@ -10,7 +10,7 @@ export function Pied({ l }: { l: Langue }) {
   const t = dico(l), m = t.commun.menu, p = t.pied;
   const colonnes = [
     { titre: p.metier, liens: [[m.souscription, '/souscription'], [m.assistance, '/assistance-technique'], [m.drones, '/drones'], [m.contact, '/contact']] },
-    { titre: p.compagnie, liens: [[m.apropos, '/a-propos'], [p.fondateur, '/a-propos/mot-du-fondateur'], [p.gouvernance, '/a-propos/gouvernance'], [m.finances, '/finances'], [m.engagements, '/engagements'], [m.actualites, '/actualites']] },
+    { titre: p.compagnie, liens: [[m.apropos, '/a-propos'], [p.fondateur, '/a-propos/mot-du-fondateur'], [p.gouvernance, '/a-propos/gouvernance'], [m.finances, '/finances'], [m.documents, '/documents'], [m.engagements, '/engagements'], [m.actualites, '/actualites']] },
   ];
   return (
     <footer className="sombre mx-2 mb-2 mt-[clamp(64px,7.4vw,116px)] overflow-hidden rounded-panneau bg-bleu sm:mx-3 sm:mb-3">
@@ -23,9 +23,8 @@ export function Pied({ l }: { l: Langue }) {
         {colonnes.map(c => <nav key={c.titre} aria-label={c.titre}><h3 className="mb-2 text-lg font-semibold">{c.titre}</h3><ul>{c.liens.map(([n, h]) => <li key={h}><Lien className={lien} href={h}>{n}</Lien></li>)}</ul></nav>)}
         <nav aria-label={p.suivre}><h3 className="mb-2 text-lg font-semibold">{p.suivre}</h3><ul>{RESEAUX.map(r => <li key={r.nom}><a className={lien} href={r.href} target="_blank" rel="noreferrer">{r.nom}</a></li>)}</ul></nav>
       </div></div>
-      <div className="overflow-hidden rounded-t-panneau bg-nuit pt-6 max-nav:pb-24">
-        <div className="relative mx-auto flex max-w-[1360px] flex-wrap justify-between gap-x-6 gap-y-1 px-6 text-[15px] text-brume"><span className="flex min-h-10 items-center">{EN_LIGNE ? `© ${new Date().getFullYear()} AVENI-RE, ${p.societe}` : p.maquette}</span><span className="flex flex-wrap gap-x-6"><Lien href="/mentions-legales" className={lien}>{p.mentions}</Lien><Lien href="/cookies" className={lien}>{t.commun.cookies.page}</Lien><GererCookies className={lien} /></span></div>
-        <div aria-hidden className="pointer-events-none -mb-[.07em] mt-6 select-none whitespace-nowrap text-center text-[20.6vw] font-[640] leading-[.78] tracking-[-.035em]">AVENI-RE</div>
+      <div className="rounded-t-panneau bg-nuit py-5 max-nav:pb-38">
+        <div className="relative mx-auto flex max-w-[1360px] flex-wrap justify-between gap-x-6 gap-y-1 px-6 text-[15px] text-brume nav:pr-24 min-[1600px]:pr-6"><span className="flex min-h-10 items-center">{EN_LIGNE ? `© ${new Date().getFullYear()} AVENI-RE, ${p.societe}` : p.maquette}</span><span className="flex flex-wrap gap-x-6"><Lien href="/mentions-legales" className={lien}>{p.mentions}</Lien><Lien href="/cookies" className={lien}>{t.commun.cookies.page}</Lien><GererCookies className={lien} /></span></div>
       </div>
     </footer>
   );

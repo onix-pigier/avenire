@@ -37,7 +37,7 @@ export function Nav({ logo, bandeau }: { logo: string | null; bandeau: boolean }
     <div className="fixed bottom-[calc(12px+env(safe-area-inset-bottom))] left-1/2 z-40 -translate-x-1/2 nav:hidden">
       {plus && (
         <motion.nav id="menu-plus" aria-label={t.nav.autres} initial={{ opacity: 0, y: 16, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={ressort} className="mb-2 grid gap-1.5 rounded-[30px] bg-nuit p-2">
-          {([['assistance', '/assistance-technique'], ['engagements', '/engagements'], ['actualites', '/actualites'], ['drones', '/drones'], ['contact', '/contact']] as const).map(([c, h]) => (
+          {([['assistance', '/assistance-technique'], ['engagements', '/engagements'], ['actualites', '/actualites'], ['documents', '/documents'], ['drones', '/drones'], ['contact', '/contact']] as const).map(([c, h]) => (
             <Lien key={h} href={h} onClick={() => setPlus(false)} className="flex h-13 items-center justify-between rounded-full bg-cobalt pl-5 pr-4 font-medium text-white">{t.menu[c]}<Icone nom="fleche" /></Lien>))}
         </motion.nav>)}
       <nav aria-label={t.nav.mobile} className="flex gap-1.25 rounded-full bg-nuit p-[7px] shadow-[0_12px_34px_#071d4959]">

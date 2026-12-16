@@ -2,7 +2,7 @@ import type { Dico } from './fr';
 
 export const en: Dico = {
   commun: {
-    menu: { accueil: 'Home', souscription: 'Underwriting', assistance: 'Support', apropos: 'About', finances: 'Financials', engagements: 'Commitments', actualites: 'News', drones: 'Insuring a drone', contact: 'Contact' },
+    menu: { accueil: 'Home', souscription: 'Underwriting', assistance: 'Support', apropos: 'About', finances: 'Financials', engagements: 'Commitments', actualites: 'News', drones: 'Insuring a drone', documents: 'Documents', contact: 'Contact' },
     nav: { principale: 'Main navigation', mobile: 'Mobile navigation', autres: 'More pages', plus: 'More', accueil: 'AVENI-RE, home', soumettre: 'Submit a risk', soumettreCourt: 'Submit', langue: 'Lire cette page en français', contenu: 'Skip to content' },
     chargement: 'Loading',
     capacite: { label: 'Available capacity', choisir: 'Choose a line', devise: 'CFA francs', voir: 'View capacity', garanties: 'Cover', modes: 'How we accept it', detail: 'About this line' },
@@ -106,7 +106,7 @@ export const en: Dico = {
 
   apropos: {
     seo: 'About AVENI-RE', description: 'Founded in Abidjan on 25 October 2004, AVENI-RE is the first privately owned reinsurer in the CIMA zone. History, management and offices.',
-    titre: 'About AVENI-RE', intro: 'Founded in Abidjan on 25 October 2004, the first privately owned reinsurer in the CIMA zone.', fondateur: 'A word from the founder', gouvernance: 'Board and governance',
+    titre: 'About AVENI-RE', intro: 'Founded in Abidjan on 25 October 2004, the first privately owned reinsurer in the CIMA zone.', fondateur: 'A word from the founder', depliant: 'Read the brochure', gouvernance: 'Board and governance',
     parcours: 'Twenty years of reinsurance', etapes: [['2004', 'The company is founded in Abidjan on 25 October.'], ['2005', 'First shares in the treaties of several companies.'], ['2024', 'A balance sheet of 61.3 billion CFA francs and a first carbon audit.'], ['2026', 'Hawa Aw becomes chief executive on 3 December.'], ['2029', 'Horizon of the strategic plan: 22 billion CFA francs of capital.']],
     forces: 'What sets us apart', atouts: [['A diversified shareholder base', 'Internationally renowned insurance and reinsurance companies.'], ['A board from the industry', 'Directors who are insurance and reinsurance professionals.'], ['A multidisciplinary management team', 'Experienced leaders who know the markets inside out.']],
     direction: 'Management', roles: { dg: 'Chief executive officer', acceptations: 'Inward business', retrocession: 'Retrocession', finances: 'Finance and accounting', si: 'Information systems', rh: 'HR and general services', administration: 'Administration and litigation' },
@@ -127,8 +127,16 @@ export const en: Dico = {
     compare: '2024 compared with 2023', comptes: { bilan: 'Total balance sheet', primes: 'Gross written premiums', capitaux: 'Shareholders’ equity', exploitation: 'Operating profit', net: 'Net profit' }, unite: 'million CFA francs',
     notation: 'Bloomfield rating', notationTexte: 'Stable outlook. Latest published rating, valid until 31 October 2026.', long: 'Long term', court: 'Short term',
     actionnariat: 'Shareholders', actionnariatTexte: 'CFA francs 17,549,710,000 of fully paid-up capital. Target: 22 billion by 2029.', capital: { assureurs: 'Insurers', investisseurs: 'Investors', reassureurs: 'Reinsurers', particuliers: 'Individuals' }, anneau: ['17.55', 'bn CFA'],
-    documentSeo: 'A document from AVENI-RE, reinsurer in Abidjan, to read online or download as a PDF.', documents: 'Documents', documentsTexte: 'Read them here or download the PDF.', tous: 'All documents', telecharger: 'Download the PDF', absent: 'This document is not available at the moment', absentTexte: 'Ask our team for it and they will email it to you.', demander: 'Request the document', pleinEcran: 'Open full screen',
-    liste: { notation: ['Bloomfield rating sheet', 'November 2025 to October 2026, in French'], 'etats-financiers-2023': ['2023 financial statements', 'Audited accounts, in French'], 'etats-financiers-2022': ['2022 financial statements', 'Audited accounts, in French'], 'etats-financiers-2021': ['2021 financial statements', 'Audited accounts, in French'], 'rapport-esg-2024': ['2024 ESG report', 'Environmental, social and governance performance, in French'], 'depliant-fr': ['Company brochure', 'French'], 'depliant-en': ['Company brochure', 'English'] },
+    documents: 'Financial documents', documentsTexte: 'Read them here or download the PDF.', tous: 'All documents',
+  },
+
+  documents: {
+    seo: 'Documents to download', description: 'Brochures, Bloomfield rating sheet, 2021 to 2023 financial statements and 2024 ESG report of AVENI-RE, to read online or download as PDFs.', titre: 'Documents', intro: 'Brochures, rating, accounts and CSR report, to read here or download.',
+    genres: { presentation: 'Company', notation: 'Rating', rse: 'CSR', comptes: 'Accounts' }, langues: { fr: 'in French', en: 'in English' }, page: 'page', pages: 'pages', mo: 'MB', ko: 'KB',
+    lire: 'Read', telecharger: 'Download', telechargerPdf: 'Download the PDF', pleinEcran: 'Open full screen', tous: 'All documents', autres: 'Other documents', suffixe: 'A document published by AVENI-RE, reinsurer in Abidjan, to read online or download as a PDF.',
+    demande: ['Statutes and governance charters', 'These documents are sent on request.', 'Make a request'],
+    absent: 'This document is not available at the moment', absentTexte: 'Ask our team for it and they will email it to you.', demander: 'Request the document',
+    liste: { 'depliant-fr': ['Company brochure, French', '2026 edition, in French'], 'depliant-en': ['Company brochure', '2026 edition, in English'], notation: ['Bloomfield rating sheet', 'Valid from November 2025 to October 2026'], 'rapport-esg-2024': ['2024 ESG report', 'Environment, social and governance'], 'etats-financiers-2023': ['2023 financial statements', 'Annual accounts and auditor’s certificate'], 'etats-financiers-2022': ['2022 financial statements', 'Annual accounts and auditor’s certificate'], 'etats-financiers-2021': ['2021 financial statements', 'Annual accounts and auditor’s certificate'] },
   },
 
   engagements: {
