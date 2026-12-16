@@ -20,7 +20,7 @@ export const MENU = [
   { nom: 'Actualités', href: '/actualites' },
 ];
 
-export type NomIcone = 'fleche' | 'plus' | 'maison' | 'bouclier' | 'globe' | 'barres' | 'bulle' | 'tel' | 'casque' | 'feu' | 'grue' | 'bateau' | 'balance' | 'coeur' | 'alerte' | 'calcul' | 'ecole' | 'journal';
+export type NomIcone = 'fleche' | 'avance' | 'plus' | 'maison' | 'bouclier' | 'globe' | 'barres' | 'bulle' | 'tel' | 'casque' | 'feu' | 'grue' | 'bateau' | 'balance' | 'coeur' | 'alerte' | 'calcul' | 'ecole' | 'journal';
 
 // Montants publiés sur les pages les plus récentes du site. À confirmer avant toute mise en ligne.
 export const BRANCHES = [
@@ -104,9 +104,9 @@ export const COMPTES = [
 
 export const CAPITAL = [
   { nom: 'Assureurs', part: 60, couleur: 'var(--color-bleu)' },
-  { nom: 'Investisseurs', part: 17, couleur: 'var(--color-orange)' },
-  { nom: 'Réassureurs', part: 15, couleur: 'var(--color-noir)' },
-  { nom: 'Particuliers', part: 8, couleur: 'var(--color-ciel)' },
+  { nom: 'Investisseurs', part: 17, couleur: 'var(--color-cobalt)' },
+  { nom: 'Réassureurs', part: 15, couleur: 'var(--color-ciel)' },
+  { nom: 'Particuliers', part: 8, couleur: 'var(--color-gris)' },
 ];
 
 export const DOCUMENTS = [
