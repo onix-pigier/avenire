@@ -23,7 +23,7 @@ export function Pied({ l }: { l: Langue }) {
         {colonnes.map(c => <nav key={c.titre} aria-label={c.titre}><h3 className="mb-2 text-lg font-semibold">{c.titre}</h3><ul>{c.liens.map(([n, h]) => <li key={h}><Lien className={lien} href={h}>{n}</Lien></li>)}</ul></nav>)}
         <nav aria-label={p.suivre}><h3 className="mb-2 text-lg font-semibold">{p.suivre}</h3><ul>{RESEAUX.map(r => <li key={r.nom}><a className={lien} href={r.href} target="_blank" rel="noreferrer">{r.nom}</a></li>)}</ul></nav>
       </div></div>
-      <div className="rounded-t-panneau bg-nuit py-5 max-nav:pb-24">
+      <div className="rounded-t-panneau bg-nuit py-5 max-nav:pb-38">
         <div className="relative mx-auto flex max-w-[1360px] flex-wrap justify-between gap-x-6 gap-y-1 px-6 text-[15px] text-brume nav:pr-24 min-[1600px]:pr-6"><span className="flex min-h-10 items-center">{EN_LIGNE ? `© ${new Date().getFullYear()} AVENI-RE, ${p.societe}` : p.maquette}</span><span className="flex flex-wrap gap-x-6"><Lien href="/mentions-legales" className={lien}>{p.mentions}</Lien><Lien href="/cookies" className={lien}>{t.commun.cookies.page}</Lien><GererCookies className={lien} /></span></div>
       </div>
     </footer>
