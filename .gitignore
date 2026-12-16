@@ -1,0 +1,14 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+.env
+
+# Notes de travail, jamais publiées
+/docs/
+
+# Importés en local par scripts/assets.mjs : contenus d'AVENI-RE, hors dépôt
+/public/media/*
+/public/documents/*
+!.gitkeep

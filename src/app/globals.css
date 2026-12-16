@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-noir: #0a0f1c;
+  --color-nuit: #071d49;
+  --color-bleu: #0c2f70;      /* bleu du logo */
+  --color-cobalt: #1b448f;    /* pastilles posées sur le bleu */
+  --color-vif: #2460dc;
+  --color-ciel: #8fb1f3;
+  --color-clair: #dbe7fd;
+  --color-brume: #eef3fd;
+  --color-orange: #eb6d32;    /* orange du logo */
+  --color-peche: #ffd8c4;
+  --color-gris: #4c566b;
+  --color-ardoise: #1f2636;
+
+  --font-sans: "Host Grotesk Variable", system-ui, sans-serif;
+  --radius-tuile: clamp(28px, 2.4vw, 32px);
+  --radius-panneau: clamp(32px, 3.2vw, 44px);
+  --breakpoint-nav: 1120px;
+  --ease-ressort: cubic-bezier(.3, 1.4, .5, 1);
+}
+
+@layer base {
+  html { color-scheme: light; scroll-padding-top: 110px; }
+  body { @apply bg-white font-sans text-[17px] leading-normal text-noir antialiased; overflow-x: clip; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-orange); outline-offset: 3px; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+/* Échelle de titres */
+@utility t-geant { font-size: clamp(50px, 9.6vw, 156px); font-weight: 560; letter-spacing: -.055em; line-height: .9; text-wrap: balance; }
+@utility t-1 { font-size: clamp(38px, 6vw, 76px); font-weight: 560; letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; }
+@utility t-2 { font-size: clamp(25px, 2.5vw, 34px); font-weight: 560; letter-spacing: -.035em; line-height: 1.08; text-wrap: balance; }
+@utility t-num { font-size: clamp(76px, 8vw, 116px); font-weight: 560; letter-spacing: -.07em; line-height: .9; }
+@utility cadre { padding-inline: max(12px, calc((100vw - 1400px) / 2)); }
+@utility section { padding-top: clamp(64px, 9vw, 128px); }
+@utility sans-barre { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0s !important; }
+}
+
+@keyframes vol { from { transform: translateY(-10px) rotate(-1.5deg); } to { transform: translateY(14px) rotate(1.5deg); } }
