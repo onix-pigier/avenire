@@ -1,16 +1,20 @@
 'use client';
 import { useState } from 'react';
-import { Icone } from './ui';
+import type { Photo as NomPhoto } from '@/content/site';
+import { useLangue } from '@/i18n/Contexte';
+import { enregistrer, useChoix } from '@/lib/consentement';
+import { Photo } from './ui';
 
-/** La vidéo ne charge YouTube (sans cookie) qu'au clic. */
-export function Video({ id, titre, className = '' }: { id: string; titre: string; className?: string }) {
-  const [joue, setJoue] = useState(false);
+/** YouTube n'est contacté qu'après l'accord du visiteur : jusque-là, la vignette vient du site. */
+export function Video({ id, titre, photo, className = '' }: { id: string; titre: string; photo: NomPhoto; className?: string }) {
+  const { t } = useLangue(), choix = useChoix(), [etat, setEtat] = useState<'arret' | 'demande' | 'lecture'>('arret');
   return (
-    <div className={`relative min-h-48 overflow-hidden rounded-tuile bg-bleu text-white ${className}`}>
-      {joue ? <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`} title={titre} allow="autoplay; encrypted-media; fullscreen" className="absolute inset-0 size-full" />
-        : <button type="button" onClick={() => setJoue(true)} aria-label={`Lire la vidéo : ${titre}`} className="group absolute inset-0 text-left">
-          <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105" />
-          <span className="absolute inset-x-3 bottom-3 flex items-center gap-3 rounded-full bg-white p-1.5 pr-4 text-[15px] font-medium leading-tight text-encre"><span className="grid size-10 shrink-0 place-items-center rounded-full bg-orange text-nuit"><svg viewBox="0 0 24 24" aria-hidden className="size-5 fill-current"><path d="M8 5v14l11-7z" /></svg></span>{titre}</span></button>}
+    <div className={`relative aspect-video overflow-hidden rounded-tuile bg-nuit ${className}`}>
+      {etat === 'lecture' ? <><div className="absolute inset-0 animate-attente bg-cobalt" /><iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`} title={titre} allow="autoplay; encrypted-media; fullscreen" className="absolute inset-0 size-full" /></>
+        : etat === 'demande' ? <div className="sombre grid size-full content-center justify-items-center gap-4 p-6 text-center"><p className="max-w-[34ch] leading-snug">{t.video.consentir}</p><button type="button" autoFocus onClick={() => { enregistrer({ videos: true }); setEtat('lecture'); }} className="h-12 rounded-full bg-orange px-6 font-semibold text-nuit transition-colors hover:bg-white">{t.video.accepter}</button></div>
+        : <button type="button" onClick={() => setEtat(choix?.videos ? 'lecture' : 'demande')} aria-label={`${t.video.lire} : ${titre}`} className="group absolute inset-0 text-left">
+          <span className="absolute inset-0 transition-transform duration-700 ease-calme group-hover:scale-105"><Photo nom={photo} tailles="(min-width:1024px) 40vw, 100vw" /></span>
+          <span className="absolute inset-x-3 bottom-3 flex items-center gap-3 rounded-full bg-white p-1.5 pr-5 font-medium leading-tight text-encre"><span className="grid size-12 shrink-0 place-items-center rounded-full bg-orange text-nuit transition-colors group-hover:bg-bleu group-hover:text-white"><svg viewBox="0 0 24 24" aria-hidden className="size-6 fill-current"><path d="M8 5v14l11-7z" /></svg></span>{titre}</span></button>}
     </div>
   );
 }

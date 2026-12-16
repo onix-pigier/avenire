@@ -1,41 +1,59 @@
 'use client';
-import { AnimatePresence, motion } from 'motion/react';
-import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { useState, type FormEvent } from 'react';
-import { BRANCHES } from '@/content/site';
-import { BoutonEnvoi } from './ui';
+import { useState, type FormEvent, type ReactNode } from 'react';
+import { BRANCHES, type NomIcone } from '@/content/site';
+import { Lien, useLangue } from '@/i18n/Contexte';
+import { BoutonAction, Icone } from './ui';
 
-const OBJETS = [['facultative', 'Une facultative'], ['traite', 'Un traité'], ['visite', 'Une visite de risque'], ['formation', 'Une formation'], ['documents', 'Les statuts et chartes']];
-const champ = 'block rounded-xl bg-fond px-4 py-2 text-sm text-gris focus-within:shadow-[inset_0_0_0_2px_var(--color-bleu)]';
-const saisie = 'block w-full bg-transparent py-0.5 text-base text-encre outline-none';
+const OBJETS = [['facultative', 'bouclier'], ['traite', 'journal'], ['visite', 'casque'], ['formation', 'ecole'], ['documents', 'balance']] as const satisfies readonly (readonly [string, NomIcone])[];
+const saisie = 'mt-1.5 block h-14 w-full rounded-[16px] border-[1.5px] border-trait bg-white px-4 text-[17px] outline-none transition-colors hover:border-ciel focus:border-bleu focus:shadow-[0_0_0_3px_var(--color-clair)] aria-invalid:border-[#b3400f]';
 
-export function Demande() {
-  const p = useSearchParams(), voulu = p.get('objet') ?? '';
-  const [objet, setObjet] = useState(OBJETS.some(o => o[0] === voulu) ? voulu : 'facultative');
-  const [etat, setEtat] = useState<{ envoi: boolean; ok?: boolean; message?: string }>({ envoi: false });
-  async function envoyer(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault(); const form = e.currentTarget; setEtat({ envoi: true });
-    try {
-      const r = await fetch('/api/demande', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), objet }) });
-      const { message } = await r.json() as { message: string }; setEtat({ envoi: false, ok: r.ok, message }); if (r.ok) form.reset();
-    } catch { setEtat({ envoi: false, ok: false, message: 'Connexion impossible. Rien n’est parti, réessayez.' }); }
-  }
+const Champ = ({ nom, libelle, note, erreur, children }: { nom: string; libelle: string; note?: string; erreur?: string; children: ReactNode }) => (
+  <div className="min-w-0"><label htmlFor={nom} className="font-medium">{libelle}{note && <span className="font-normal text-gris"> ({note})</span>}</label>{children}{erreur && <p id={`e-${nom}`} className="mt-1 text-[15px] font-medium text-[#a83c0c]">{erreur}</p>}</div>
+);
+
+export function Demande({ noms }: { noms: Record<string, string> }) {
+  const { l, t: { formulaire: t } } = useLangue(), p = useSearchParams(), voulu = p.get('objet');
+  const [objet, setObjet] = useState<(typeof OBJETS)[number][0]>(OBJETS.find(o => o[0] === voulu)?.[0] ?? 'facultative');
+  const [erreurs, setErreurs] = useState<Record<string, string>>({});
+  const [etat, setEtat] = useState<{ envoi?: boolean; ok?: boolean; message?: string }>({});
   const risque = objet === 'facultative' || objet === 'traite';
+
+  async function envoyer(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault(); const form = e.currentTarget, trouvees: Record<string, string> = {};
+    for (const c of form.querySelectorAll<HTMLInputElement>('[name][required]')) if (!c.validity.valid || !c.value.trim()) trouvees[c.name] = c.value.trim() ? t.emailInvalide : t.requis;
+    setErreurs(trouvees); setEtat({});
+    const premiere = Object.keys(trouvees)[0]; if (premiere) { form.querySelector<HTMLElement>(`[name=${premiere}]`)?.focus(); return; }
+    setEtat({ envoi: true });
+    try {
+      const r = await fetch('/api/demande', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), objet, langue: l }) });
+      const { message } = await r.json() as { message: string }; setEtat({ ok: r.ok, message }); if (r.ok) form.reset();
+    } catch { setEtat({ ok: false, message: t.connexion }); }
+  }
+  const aria = (nom: string) => ({ id: nom, name: nom, 'aria-invalid': erreurs[nom] ? true : undefined, 'aria-describedby': erreurs[nom] ? `e-${nom}` : undefined, onInput: () => { if (erreurs[nom]) setErreurs(({ [nom]: _, ...reste }) => reste); } });
+
+  if (etat.ok) return (
+    <div role="status" className="jour grid min-h-130 content-center justify-items-center gap-4 rounded-panneau border border-trait bg-white p-8 text-center"><span className="grid size-18 place-items-center rounded-full bg-bleu text-white"><Icone nom="coche" className="size-9" /></span><p className="t-1 text-bleu">{t.envoye}</p><p className="max-w-[36ch] text-lg text-gris">{etat.message}</p><BoutonAction ton="contour" className="mt-2 text-bleu" onClick={() => setEtat({})}>{t.autre}</BoutonAction></div>);
+
   return (
-    <form onSubmit={envoyer} className="grid content-start gap-2 jour rounded-tuile bg-white p-4 lg:p-6">
-      <fieldset className="mb-2.5"><legend className="mb-2.5 pl-1 t-2 text-bleu">Vous souhaitez</legend>
-        <div className="flex flex-wrap gap-1.5">{OBJETS.map(([v, n]) => <label key={v} className="relative cursor-pointer"><input type="radio" name="choix" checked={objet === v} onChange={() => setObjet(v)} className="peer absolute opacity-0" />{objet === v && <motion.span layoutId="objet" className="absolute inset-0 rounded-full bg-bleu" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}<span className={`relative flex h-11 items-center rounded-full px-4 text-[15px] peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-bleu ${objet === v ? 'text-white' : 'bg-fond'}`}>{n}</span></label>)}</div></fieldset>
-      <AnimatePresence initial={false}>{risque && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden"><label className={champ}>Branche<select name="branche" defaultValue={p.get('branche') ?? ''} className={saisie}><option value="">À préciser</option>{BRANCHES.map(b => <option key={b.slug} value={b.slug}>{b.nom}</option>)}</select></label></motion.div>}</AnimatePresence>
-      <label className={champ}>Nom et prénom<input name="nom" autoComplete="name" required maxLength={120} className={saisie} /></label>
-      <label className={champ}>Compagnie ou cabinet<input name="societe" autoComplete="organization" required maxLength={120} className={saisie} /></label>
-      <label className={champ}>E-mail professionnel<input name="email" type="email" autoComplete="email" required maxLength={160} className={saisie} /></label>
-      <div className="grid gap-2 sm:grid-cols-2"><label className={champ}>Téléphone (facultatif)<input name="tel" type="tel" autoComplete="tel" maxLength={40} className={saisie} /></label><label className={champ}>Pays<input name="pays" autoComplete="country-name" required maxLength={80} className={saisie} /></label></div>
-      <label className={champ}>{risque ? 'Nature du risque, capitaux assurés, échéance' : 'Votre message'}<textarea name="message" rows={3} required maxLength={4000} className={saisie} /></label>
+    <form noValidate onSubmit={envoyer} aria-busy={etat.envoi} className="jour rounded-panneau border border-trait bg-white p-5 sm:p-8 lg:p-10">
+      <h2 className="t-1 text-[clamp(26px,2.4vw,36px)] text-bleu">{t.titre}</h2>
+      <fieldset className="mt-6"><legend className="mb-2.5 font-medium">{t.objet}</legend>
+        <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">{OBJETS.map(([v, icone]) => { const on = objet === v; return (
+          <label key={v} className={`relative flex min-h-15 cursor-pointer items-center gap-3 rounded-[16px] border-[1.5px] px-4 py-2.5 font-medium leading-tight transition-colors has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-bleu ${on ? 'border-bleu bg-bleu text-white' : 'border-trait hover:border-ciel hover:bg-fond'}`}><input type="radio" name="choix" checked={on} onChange={() => setObjet(v)} className="absolute opacity-0" /><Icone nom={icone} className={`size-[22px] ${on ? '' : 'text-bleu'}`} />{t.objets[v]}</label>); })}</div></fieldset>
+      <div className="mt-7 grid gap-x-4 gap-y-5 sm:grid-cols-2">
+        <Champ nom="nom" libelle={t.nom} erreur={erreurs.nom}><input {...aria('nom')} autoComplete="name" required maxLength={120} className={saisie} /></Champ>
+        <Champ nom="societe" libelle={t.societe} erreur={erreurs.societe}><input {...aria('societe')} autoComplete="organization" required maxLength={120} className={saisie} /></Champ>
+        <Champ nom="email" libelle={t.email} erreur={erreurs.email}><input {...aria('email')} type="email" autoComplete="email" required maxLength={160} className={saisie} /></Champ>
+        <Champ nom="tel" libelle={t.tel} note={t.facultatif}><input {...aria('tel')} type="tel" autoComplete="tel" maxLength={40} className={saisie} /></Champ>
+        <div className={risque ? '' : 'sm:col-span-2'}><Champ nom="pays" libelle={t.pays} erreur={erreurs.pays}><input {...aria('pays')} autoComplete="country-name" required maxLength={80} className={saisie} /></Champ></div>
+        {risque && <Champ nom="branche" libelle={t.branche}><span className="relative block"><select {...aria('branche')} defaultValue={p.get('branche') ?? ''} className={`${saisie} appearance-none pr-12`}><option value="">{t.aPreciser}</option>{BRANCHES.map(b => <option key={b.slug} value={b.slug}>{noms[b.slug]}</option>)}</select><Icone nom="avance" className="pointer-events-none absolute right-4 top-1/2 size-5 -translate-y-1/2 rotate-90 text-bleu" /></span></Champ>}
+        <div className="sm:col-span-2"><Champ nom="message" libelle={risque ? t.messageRisque : t.message} erreur={erreurs.message}><textarea {...aria('message')} rows={5} required maxLength={4000} placeholder={risque ? t.aideRisque : t.aide} className={`${saisie} h-auto min-h-36 resize-y py-3.5 placeholder:text-gris`} /></Champ></div>
+      </div>
       <input name="site" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-      <p className="px-1 pt-1 text-sm text-gris">Vos données servent à répondre à cette demande. <Link href="/mentions-legales#donnees" className="underline underline-offset-4">En savoir plus</Link></p>
-      <div className="mt-2.5"><BoutonEnvoi disabled={etat.envoi}>{etat.envoi ? 'Envoi en cours' : 'Envoyer la demande'}</BoutonEnvoi></div>
-      <p role="status" className={`px-1 font-[560] empty:hidden ${etat.ok ? 'text-bleu' : 'text-[#a83c0c]'}`}>{etat.message}</p>
+      <div className="mt-7 flex flex-wrap items-center justify-between gap-x-8 gap-y-4"><BoutonAction type="submit" disabled={etat.envoi}>{etat.envoi ? t.envoi : t.envoyer}</BoutonAction><p className="max-w-[36ch] text-[15px] leading-snug text-gris">{t.donnees} <Lien href="/mentions-legales#donnees" className="underline underline-offset-4">{t.savoir}</Lien></p></div>
+      {etat.envoi && <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-clair"><div className="h-full w-2/3 animate-attente rounded-full bg-orange" /></div>}
+      <p role="alert" className="mt-5 rounded-[16px] bg-[#fdeee6] px-5 py-4 font-medium text-[#8f330a] empty:hidden">{etat.message}</p>
     </form>
   );
 }
