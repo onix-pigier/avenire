@@ -1,8 +1,7 @@
-import Image from 'next/image';
 import type { ComponentProps, ReactNode } from 'react';
 import type { NomIcone, Photo as NomPhoto } from '@/content/site';
 import { Lien } from '@/i18n/Contexte';
-import { Parallaxe } from './Parallaxe';
+import { ImageCadre } from './Image';
 
 /* ---------- Icônes ---------- */
 const TRACES: Record<NomIcone, string> = {
@@ -34,27 +33,28 @@ const TONS = {
 };
 export type Ton = keyof typeof TONS;
 const BASE = 'group/btn inline-flex w-max max-w-full whitespace-nowrap rounded-full font-semibold';
-const Pilule = ({ ton, children, fin = 'fleche' }: { ton: Ton; children: ReactNode; fin?: NomIcone }) => {
+/** Rond qui tourne : seulement dans un bouton, pendant une action. */
+export const Rotation = () => <span aria-hidden className="size-5 animate-spin rounded-full border-[2.5px] border-current border-r-transparent" />;
+const Pilule = ({ ton, children, occupe }: { ton: Ton; children: ReactNode; occupe?: boolean }) => {
   const c = `grid h-13 place-items-center rounded-full transition-[background-color,color,translate] duration-300 ${TONS[ton]}`;
-  return <><span className={`${c} px-6`}>{children}</span><span className={`${c} w-13 group-hover/btn:translate-x-1`}><Icone nom={fin} className="size-[22px] transition-[rotate] duration-300 group-hover/btn:rotate-45" /></span></>;
+  return <><span className={`${c} min-w-0 px-4.5 min-[360px]:px-6`}>{children}</span><span className={`${c} w-13 shrink-0 group-hover/btn:translate-x-1`}>{occupe ? <Rotation /> : <Icone nom="fleche" className="size-[22px] transition-[rotate] duration-300 group-hover/btn:rotate-45" />}</span></>;
 };
 export const Bouton = ({ href, ton = 'contour', children, className = '' }: { href: string; ton?: Ton; children: ReactNode; className?: string }) => (
   <Lien href={href} className={`${BASE} ${className}`}><Pilule ton={ton}>{children}</Pilule></Lien>
 );
-export const BoutonAction = ({ children, ton = 'principal', className = '', ...p }: ComponentProps<'button'> & { ton?: Ton }) => (
-  <button type="button" {...p} className={`${BASE} disabled:opacity-60 ${className}`}><Pilule ton={ton}>{children}</Pilule></button>
+export const BoutonAction = ({ children, ton = 'principal', occupe = false, className = '', ...p }: ComponentProps<'button'> & { ton?: Ton; occupe?: boolean }) => (
+  <button type="button" disabled={occupe} aria-busy={occupe} {...p} className={`${BASE} disabled:cursor-progress disabled:opacity-70 ${className}`}><Pilule ton={ton} occupe={occupe}>{children}</Pilule></button>
 );
 /** Lien de texte, pour la troisième place dans la hiérarchie. */
 export const LienTexte = ({ href, children, className = '' }: { href: string; children: ReactNode; className?: string }) => (
   <Lien href={href} className={`group/l inline-flex min-h-11 items-center gap-2 font-semibold ${className}`}><span className="underline decoration-orange decoration-2 underline-offset-6 group-hover/l:decoration-current">{children}</span><Icone nom="avance" className="size-5 transition-transform group-hover/l:translate-x-1" /></Lien>
 );
 
-/* ---------- Photos : fond d'attente, cadrage, parallaxe légère. `nuit` : fond sombre, quand du texte blanc passe dessus ---------- */
-export function Photo({ nom, src, alt = '', tailles = '100vw', priorite = false, parallaxe = false, nuit = false, cadrage, className = '' }: { nom?: NomPhoto; src?: string; alt?: string; tailles?: string; priorite?: boolean; parallaxe?: boolean; nuit?: boolean; cadrage?: string; className?: string }) {
-  const image = <Image src={src ?? `/photos/${nom}.jpg`} alt={alt} fill sizes={tailles} preload={priorite} fetchPriority={priorite ? 'high' : undefined} className="object-cover" style={cadrage ? { objectPosition: cadrage } : undefined} />;
+/* ---------- Photos : fond d'attente, cadrage, parallaxe légère (en CSS ; les cadres autour sont en `overflow-clip`, sinon elle suivrait le cadre au lieu de la page). Sans `alt`, la description vient de `commun.photos`. `nuit` : fond sombre, quand du texte blanc passe dessus ---------- */
+export function Photo({ nom, src, alt, tailles = '100vw', priorite = false, parallaxe = false, nuit = false, cadrage, className = '' }: { nom?: NomPhoto; src?: string; alt?: string; tailles?: string; priorite?: boolean; parallaxe?: boolean; nuit?: boolean; cadrage?: string; className?: string }) {
   return (
-    <div className={`absolute inset-0 overflow-hidden ${nuit ? 'bg-nuit' : 'bg-clair'} ${className}`}>
-      <div className={`absolute inset-0 animate-attente ${nuit ? 'bg-bleu' : 'bg-ciel'}`} />{parallaxe ? <Parallaxe>{image}</Parallaxe> : image}
+    <div className={`absolute inset-0 overflow-clip ${nuit ? 'bg-nuit' : 'bg-clair'} ${className}`}>
+      <div className={parallaxe ? 'glisse absolute inset-x-0 -inset-y-[6%]' : 'absolute inset-0'}><ImageCadre {...{ src, nom, alt, tailles, priorite, nuit, cadrage }} /></div>
     </div>
   );
 }
@@ -100,8 +100,8 @@ export const TeteSection = ({ titre, children, action }: { titre: string; childr
 export function TetePage({ titre, intro, photo, cadrage, action, parent }: { titre: string; intro: string; photo: NomPhoto; cadrage?: string; action?: ReactNode; parent?: { nom: string; href: string } }) {
   return (
     <section className="relative px-2 pt-2 sm:px-3">
-      <div className="relative h-[46svh] min-h-80 overflow-hidden rounded-panneau lg:h-[min(660px,76svh)] lg:min-h-130"><Photo nom={photo} cadrage={cadrage} priorite parallaxe /></div>
-      <div className="px-2 pt-6 lg:absolute lg:bottom-0 lg:left-3 lg:w-[min(56%,820px)] lg:rounded-tr-panneau lg:bg-white lg:pb-1 lg:pl-[max(20px,calc((100vw-1360px)/2-12px))] lg:pr-12 lg:pt-9">
+      <div className="relative h-[46svh] min-h-72 overflow-clip rounded-panneau lg:h-[min(660px,76svh)] lg:min-h-130"><Photo nom={photo} cadrage={cadrage} priorite parallaxe /></div>
+      <div className="px-2 pt-6 lg:absolute lg:bottom-0 lg:left-3 lg:w-[min(56%,calc(max(20px,(100vw-1360px)/2-12px)+690px))] lg:rounded-tr-panneau lg:bg-white lg:pb-1 lg:pl-[max(20px,calc((100vw-1360px)/2-12px))] lg:pr-12 lg:pt-9">
         <Raccord className="bottom-[calc(100%-1px)] left-0 hidden fill-white lg:block" /><Raccord className="bottom-0 left-[calc(100%-1px)] hidden fill-white lg:block" />
         {parent && <Lien href={parent.href} className="mb-2 inline-flex min-h-11 items-center gap-2 font-medium text-gris hover:text-bleu"><Icone nom="avance" className="size-4 rotate-180" />{parent.nom}</Lien>}
         <h1 className="t-page text-bleu">{titre}</h1><p className="mt-4 max-w-[50ch] text-pretty text-lg leading-snug text-gris">{intro}</p>{action && <div className="mt-6 flex flex-wrap gap-3 text-bleu">{action}</div>}

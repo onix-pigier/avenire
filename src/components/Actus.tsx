@@ -6,7 +6,7 @@ import { Icone, Photo } from './ui';
 
 /** Vraie photo de l'événement si elle est dans public/evenements, sinon photo d'illustration. */
 export const photoDe = (a: Article) => media(a.image && `evenements/${a.image}`);
-export const Visuel = ({ article, tailles, priorite }: { article: Article; tailles?: string; priorite?: boolean }) => { const src = photoDe(article); return <Photo {...(src ? { src } : { nom: article.photo })} tailles={tailles} priorite={priorite} />; };
+export const Visuel = ({ article, tailles, priorite }: { article: ReturnType<typeof enLangue>; tailles?: string; priorite?: boolean }) => { const src = photoDe(article); return <Photo {...(src ? { src, alt: article.altTexte ?? article.titre } : { nom: article.photo })} tailles={tailles} priorite={priorite} />; };
 
 /** La première actualité est grande, avec son titre dans une encoche. Les suivantes sont en liste. */
 export function Une({ l, nombre = 4 }: { l: Langue; nombre?: number }) {

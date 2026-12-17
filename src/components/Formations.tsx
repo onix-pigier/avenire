@@ -1,12 +1,8 @@
 'use client';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLangue } from '@/i18n/Contexte';
 import { Bouton, Icone } from './ui';
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 type Types = 'webinaire' | 'seminaire' | 'atelier';
 const ICONES = { webinaire: 'globe', seminaire: 'ecole', atelier: 'casque' } as const;
 
@@ -18,14 +14,18 @@ const Carte = ({ f }: { f: string[] }) => {
 /** Accueil : le rail avance avec le défilement. Sans souris ou en mouvement réduit, il se fait glisser au doigt. */
 export function FormationsDefile({ liste, titre, texte, bouton }: { liste: string[][]; titre: string; texte: string; bouton: string }) {
   const { t } = useLangue(), scene = useRef<HTMLDivElement>(null), rail = useRef<HTMLUListElement>(null);
-  useGSAP(() => {
-    gsap.matchMedia().add('(min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)', () => {
-      const course = () => rail.current!.scrollWidth - rail.current!.clientWidth;
-      rail.current!.style.overflow = 'visible';
-      gsap.to(rail.current, { x: () => -course(), ease: 'none', scrollTrigger: { trigger: scene.current, start: 'center center', end: () => `+=${course() * .75}`, pin: true, scrub: .6, invalidateOnRefresh: true, anticipatePin: 1 } });
-      return () => { if (rail.current) rail.current.style.overflow = ''; };
-    });
-  }, { scope: scene });
+  useEffect(() => {
+    const grand = matchMedia('(min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)'); let defaire = () => {}, fini = false;
+    // GSAP ne sert qu'ici, et seulement sur grand écran : un téléphone ne le télécharge jamais.
+    const poser = async () => {
+      defaire(); defaire = () => {}; if (!grand.matches) return;
+      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')]); if (fini || !grand.matches || !rail.current) return;
+      gsap.registerPlugin(ScrollTrigger); const r = rail.current, course = () => r.scrollWidth - r.clientWidth;
+      const ctx = gsap.context(() => { r.style.overflow = 'visible'; gsap.to(r, { x: () => -course(), ease: 'none', scrollTrigger: { trigger: scene.current, start: 'center center', end: () => `+=${course() * .75}`, pin: true, scrub: .4, invalidateOnRefresh: true, anticipatePin: 1 } }); });
+      defaire = () => { ctx.revert(); r.style.overflow = ''; };
+    };
+    void poser(); grand.addEventListener('change', poser); return () => { fini = true; grand.removeEventListener('change', poser); defaire(); };
+  }, []);
   return (
     <section ref={scene} className="px-2 sm:px-3"><div className="sombre overflow-hidden rounded-panneau bg-bleu py-10 lg:py-16">
       <div className="mx-auto flex max-w-[1360px] flex-wrap items-end justify-between gap-6 px-4 lg:px-6 min-[1400px]:px-0"><div className="max-w-[44rem]"><h2 className="t-1">{titre}</h2><p className="mt-4 max-w-[46ch] text-lg leading-snug text-brume">{texte}</p></div><Bouton href="/contact?objet=formation" ton="blanc">{bouton}</Bouton></div>

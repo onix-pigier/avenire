@@ -1,5 +1,5 @@
 import 'server-only';
-import type { Suggestion } from '@/components/Assistant';
+import type { Suggestion } from '@/components/AssistantPanneau';
 import { ACTUALITES, enLangue } from '@/content/actualites';
 import { BUREAUX, CAPITAL, COMPTES, CONSEIL, CONTACT, DIRECTION, DOCUMENTS, INTERLOCUTEURS, NOTATION } from '@/content/site';
 import { branches, dico, nombre, type Langue } from '@/i18n';

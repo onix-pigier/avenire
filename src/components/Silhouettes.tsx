@@ -1,0 +1,24 @@
+'use client';
+import type { ReactNode } from 'react';
+import { useLangue } from '@/i18n/Contexte';
+
+/* Silhouettes : elles reprennent les dimensions des vrais blocs, pour que rien ne bouge quand le contenu arrive. */
+const B = ({ className = '' }: { className?: string }) => <div className={`animate-attente bg-clair ${className}`} />;
+const Attente = ({ children, className }: { children: ReactNode; className?: string }) => <div role="status" aria-label={useLangue().t.chargement} className={className}>{children}</div>;
+const Titre = () => <><B className="h-11 w-[min(420px,80%)] rounded-full lg:h-16" /><B className="mb-8 mt-4 h-5 w-[min(560px,92%)] rounded-full lg:mb-11" /></>;
+
+/** Page avec photo d'en-tête et tuiles. */
+export const SilhouettePage = () => <Attente className="relative px-2 pt-2 sm:px-3"><B className="h-[46svh] min-h-72 rounded-panneau lg:h-[min(660px,76svh)]" /><div className="mx-auto mt-8 grid max-w-[1360px] gap-3 px-2 sm:grid-cols-2 lg:grid-cols-3"><div className="sm:col-span-2 lg:col-span-3"><Titre /></div>{[0, 1, 2].map(i => <B key={i} className="h-64 rounded-tuile" />)}</div></Attente>;
+
+const Document = () => <div className="overflow-hidden rounded-tuile bg-fond"><div className="relative h-60 overflow-hidden bg-clair"><div className="absolute left-1/2 top-9 h-64 w-[56%] -translate-x-1/2 -rotate-3 animate-attente rounded-md bg-white" /></div><div className="p-5 lg:p-6"><B className="h-4 w-1/3 rounded-full" /><B className="mt-3 h-6 w-4/5 rounded-full" /><B className="mt-3 h-4 w-full rounded-full" /><B className="mt-3 h-4 w-2/3 rounded-full" /><div className="mt-6 flex gap-2"><B className="h-12 flex-1 rounded-full" /><B className="h-12 flex-1 rounded-full" /></div></div></div>;
+export const SilhouetteDocuments = () => <Attente className="cadre pt-32 lg:pt-40"><Titre /><div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{[0, 1, 2, 3].map(i => <Document key={i} />)}</div></Attente>;
+export const SilhouetteLecteur = () => <Attente className="cadre pt-32 lg:pt-38"><B className="mb-4 h-5 w-48 rounded-full" /><Titre /><B className="h-[88svh] rounded-panneau" /></Attente>;
+
+export const SilhouetteActualites = () => <Attente className="cadre pt-32 lg:pt-40"><Titre /><div className="grid gap-3 lg:grid-cols-[1.15fr_1fr]"><B className="min-h-110 rounded-panneau lg:min-h-140" /><div className="grid gap-3">{[0, 1, 2].map(i => <div key={i} className="flex items-center gap-4 rounded-tuile bg-fond p-3 sm:gap-6"><B className="aspect-square w-28 shrink-0 rounded-[18px] sm:w-40" /><div className="flex-1 pr-2"><B className="h-4 w-1/3 rounded-full" /><B className="mt-3 h-5 w-full rounded-full" /><B className="mt-2 h-5 w-3/5 rounded-full" /></div></div>)}</div></div></Attente>;
+export const SilhouetteArticle = () => <Attente className="cadre pt-32 lg:pt-38"><div className="mx-auto max-w-[980px]"><B className="mb-4 h-5 w-48 rounded-full" /><B className="h-11 w-4/5 rounded-full lg:h-16" /></div><B className="mx-auto mt-8 aspect-[3/2] max-w-[980px] rounded-panneau sm:aspect-[2/1]" /><div className="mx-auto mt-9 grid max-w-[720px] gap-4">{['w-full', 'w-full', 'w-4/5', 'w-full', 'w-2/3'].map((l, i) => <B key={i} className={`h-5 rounded-full ${l}`} />)}</div></Attente>;
+
+/** Le formulaire seul : sert aussi d'attente dans la page Contact. */
+export const SilhouetteFormulaire = () => <Attente className="rounded-panneau border border-trait p-5 sm:p-8 lg:p-10"><B className="h-9 w-56 rounded-full" /><B className="mt-7 h-4 w-32 rounded-full" /><div className="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">{[0, 1, 2, 3, 4].map(i => <B key={i} className="h-15 rounded-[16px]" />)}</div><div className="mt-7 grid gap-x-4 gap-y-5 sm:grid-cols-2">{[0, 1, 2, 3, 4, 5].map(i => <div key={i}><B className="h-5 w-28 rounded-full" /><B className="mt-2 h-14 rounded-[16px]" /></div>)}<div className="sm:col-span-2"><B className="h-5 w-28 rounded-full" /><B className="mt-2 h-36 rounded-[16px]" /></div></div><B className="mt-7 h-13 w-60 rounded-full" /></Attente>;
+export const SilhouetteContact = () => <div className="cadre pt-32 lg:pt-40"><Titre /><div className="grid items-start gap-3 lg:grid-cols-[1fr_400px]"><SilhouetteFormulaire /><B className="h-100 rounded-panneau" /></div></div>;
+/** Finances : le comparatif en barres et la note. */
+export const SilhouetteFinances = () => <Attente className="px-2 pt-2 sm:px-3"><B className="h-[46svh] min-h-72 rounded-panneau lg:h-[min(660px,76svh)]" /><div className="mx-auto mt-8 grid max-w-[1360px] gap-3 px-2 lg:grid-cols-12"><div className="lg:col-span-12"><Titre /></div><div className="rounded-tuile bg-fond p-6 lg:col-span-7 lg:p-8">{[0, 1, 2, 3, 4, 5].map(i => <div key={i} className="mt-5"><B className="h-4 w-2/5 rounded-full" /><B className="mt-2 h-2.5 w-4/5 rounded-full" /><B className="mt-1 h-2.5 rounded-full" /></div>)}</div><B className="h-80 rounded-tuile lg:col-span-5 lg:h-auto" /></div></Attente>;

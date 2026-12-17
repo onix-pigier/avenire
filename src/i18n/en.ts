@@ -3,12 +3,14 @@ import type { Dico } from './fr';
 export const en: Dico = {
   commun: {
     menu: { accueil: 'Home', souscription: 'Underwriting', assistance: 'Support', apropos: 'About', finances: 'Financials', engagements: 'Commitments', actualites: 'News', drones: 'Insuring a drone', documents: 'Documents', contact: 'Contact' },
-    nav: { principale: 'Main navigation', mobile: 'Mobile navigation', autres: 'More pages', plus: 'More', accueil: 'AVENI-RE, home', soumettre: 'Submit a risk', soumettreCourt: 'Submit', langue: 'Lire cette page en français', contenu: 'Skip to content' },
+    nav: { principale: 'Main navigation', mobile: 'Mobile navigation', autres: 'More pages', plus: 'More', accueil: 'AVENI-RE, home', soumettre: 'Submit a risk', soumettreCourt: 'Submit', langue: 'FR, lire cette page en français', contenu: 'Skip to content' },
     chargement: 'Loading',
+    lecteur: { absente: 'This page could not be loaded.', ouvrir: 'Open the PDF' },
+    photos: { bouee: 'Lit navigation buoy on a calm sea at dusk', boulevard: 'Boulevard and towers of a lagoon-side business district at night', cacao: 'Ripe cocoa pods on the trunk of a cocoa tree', chantier: 'Two engineers in safety vests facing a cable-stayed bridge under construction', conseil: 'Empty boardroom overlooking the lagoon at dusk', drone: 'Inspection drone flying over farmland', entrepot: 'Warehouse fitted with a fire hose reel and extinguishers', formation: 'Training room ready for participants', foyer: 'Living room with a lamp lit at nightfall', immeuble: 'Glass office building surrounded by palm trees', navire: 'Container ship at sea, seen from above', port: 'Container ship berthed at a port terminal, with the city behind', rideaux: 'Closed metal shutters on a shopping street at sunset', visite: 'Hard hat, gloves and tablet in an industrial plant during a risk survey' },
     capacite: { label: 'Available capacity', choisir: 'Choose a line', devise: 'CFA francs', voir: 'View capacity', garanties: 'Cover', modes: 'How we accept it', detail: 'About this line' },
     formations: { filtrer: 'Filter training sessions', toutes: 'All', types: { webinaire: 'Webinar', seminaire: 'Seminar', atelier: 'Workshop' }, liste: 'Training sessions', avant: 'Previous sessions', apres: 'Next sessions' },
     globe: { bureaux: 'Offices', cima: 'CIMA zone', couverture: 'Territories covered', aide: 'Drag to rotate', image: 'Globe: CIMA zone in orange, other territories covered in light blue, offices in Abidjan, Dakar, Douala and Tunis', roles: { siege: 'head office', regional: 'regional office', representation: 'representative office' } },
-    video: { lire: 'Play the video', consentir: 'This video is hosted by YouTube, which may set cookies.', accepter: 'Accept and play' },
+    video: { lire: 'Play the video', consentir: 'This video is hosted by YouTube, which may set cookies.', accepter: 'Accept and play', chargement: 'Loading the video', horsLigne: 'You are offline: the video cannot be played for now.' },
     assistant: {
       ouvrir: 'Open the assistant', fermer: 'Close the assistant', nom: 'AVENI-RE assistant', note: 'Automated answers, to be confirmed with the team',
       bonjour: 'Hello, I am AVENI-RE’s automated assistant. What are you looking for?', question: 'Your question', envoyer: 'Send', ecrit: 'The assistant is typing', suggestions: 'Common questions',
@@ -20,12 +22,13 @@ export const en: Dico = {
       message: 'Your message', messageRisque: 'The risk', aideRisque: 'Type of risk, sums insured, inception date.', aide: 'A few lines are enough.',
       requis: 'This field is required.', emailInvalide: 'This email address looks incomplete.',
       donnees: 'We use your details to answer this request.', savoir: 'Learn more', envoyer: 'Send the request', envoi: 'Sending', autre: 'Make another request', envoye: 'Request sent',
-      connexion: 'No connection. Nothing was sent, please try again.',
+      connexion: 'No connection. Nothing was sent, and your entries are kept.', delai: 'The server is taking too long to reply. Your entries are kept.', reessayer: 'Try again',
     },
+    proposition: { texte: 'Cette page existe aussi en français', changer: 'Lire en français', rester: 'Rester en anglais' },
     cookies: {
       titre: 'Your cookie choices', texte: 'This site runs without advertising cookies or audience tracking. Only YouTube videos need your consent.',
       accepter: 'Accept all', refuser: 'Reject all', choisir: 'Choose', enregistrer: 'Save my choices', gerer: 'Manage cookies', page: 'Cookie policy',
-      necessaires: 'Necessary', necessairesTexte: 'Remember your choice in this window. Always on.', videos: 'YouTube videos', videosTexte: 'Let you play the company’s videos on this site.', toujours: 'Always on',
+      necessaires: 'Necessary', necessairesTexte: 'Remember your choice in this window and your language. Always on.', videos: 'YouTube videos', videosTexte: 'Let you play the company’s videos on this site.', toujours: 'Always on',
     },
     etats: {
       retour: 'Back to the home page', reessayer: 'Try again', contact: 'Contact us',
@@ -37,7 +40,7 @@ export const en: Dico = {
     },
   },
 
-  meta: { titre: 'AVENI-RE, the reinsurer close to you', description: 'AVENI-RE reinsures insurance companies on a facultative and treaty basis. The first privately owned reinsurer in the CIMA zone, based in Abidjan.', bandeau: 'Redesign proposal, not the official website' },
+  meta: { titre: 'AVENI-RE, the reinsurer close to you', description: 'AVENI-RE reinsures insurance companies on a facultative and treaty basis. The first privately owned reinsurer in the CIMA zone, based in Abidjan.' },
 
   branches: {
     incendie: { nom: 'Fire', resume: 'From an electrical fault in a workshop to a natural disaster.', garanties: ['Fire, explosion, lightning', 'Water damage, glass breakage, natural disasters', 'Riots, vandalism, weather events'] },
@@ -169,7 +172,7 @@ export const en: Dico = {
     roles: { siege: 'Head office', regional: 'Regional office', representation: 'Representative office' },
   },
 
-  pied: { appel: 'A risk to place?', appelTexte: 'Tell us the line, the country and the sums insured.', metier: 'Business', compagnie: 'Company', suivre: 'Follow', gouvernance: 'Governance', fondateur: 'Founder’s word', mentions: 'Legal notice and personal data', maquette: 'Proposal mock-up, not official', societe: 'Public limited company, RCCM CI-ABJ-2004-B-6513' },
+  pied: { appel: 'A risk to place?', appelTexte: 'Tell us the line, the country and the sums insured.', metier: 'Business', compagnie: 'Company', suivre: 'Follow', gouvernance: 'Governance', fondateur: 'Founder’s word', mentions: 'Legal notice and personal data', maquette: 'Mock-up by onix.dev', societe: 'Public limited company, RCCM CI-ABJ-2004-B-6513' },
 
   api: {
     vite: 'That is a lot of questions in a short time. Try again in ten minutes.', incompris: 'I did not understand this message.', bonjour: 'Hello! Ask me about our capacity, offices, training or accounts.', inconnu: 'I do not have that information. Our team can help on {tel} or at {email}.',
