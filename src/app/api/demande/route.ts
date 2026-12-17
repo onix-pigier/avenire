@@ -19,7 +19,7 @@ export async function POST(req: Request) {
   if (!cle || !de || !a) return erreur(t.nonConfigure, 503);
 
   const r = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
+    method: 'POST', signal: AbortSignal.timeout(10_000),
     headers: { authorization: `Bearer ${cle}`, 'content-type': 'application/json' },
     body: JSON.stringify({ from: de, to: a, reply_to: email, subject: `${objet} : ${societe.replace(/[\r\n]+/g, ' ')}`, text: `Objet : ${objet}\nLangue : ${l === 'fr' ? 'français' : 'anglais'}\nBranche : ${branche}\nNom : ${nom}\nCompagnie : ${societe}\nPays : ${pays}\nTéléphone : ${tel || 'non donné'}\nE-mail : ${email}\n\n${message}` }),
   }).catch(() => null);

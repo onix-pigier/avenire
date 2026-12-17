@@ -14,7 +14,7 @@ export default async function Assistance({ params }: Parametres) {
     <Donnees d={ariane(l, [d.commun.menu.assistance, '/assistance-technique'])} />
     <TetePage photo="visite" cadrage="60% 34%" titre={t.titre} intro={t.intro} action={<><Bouton href="/contact?objet=visite" ton="principal">{t.visite}</Bouton><Bouton href="#formations">{t.voir}</Bouton></>} />
     <section className="cadre section"><TeteSection titre={t.visites}>{t.visitesTexte}</TeteSection>
-      <div className="grid gap-3 lg:grid-cols-[1fr_1.15fr]"><div className="relative min-h-80 overflow-hidden rounded-panneau"><Photo nom="entrepot" tailles="(min-width:1024px) 45vw, 100vw" cadrage="20% 50%" parallaxe /></div>
+      <div className="grid gap-3 lg:grid-cols-[1fr_1.15fr]"><div className="relative min-h-80 overflow-clip rounded-panneau"><Photo nom="entrepot" tailles="(min-width:1024px) 45vw, 100vw" cadrage="20% 50%" parallaxe /></div>
         <ol className="grid gap-3">{t.etapes.map(([n, x], i) => <li key={n} className="flex items-center gap-5 rounded-tuile bg-fond p-6 lg:gap-7 lg:p-8"><span className="grid size-16 shrink-0 place-items-center rounded-full bg-bleu text-white"><Icone nom={ICONES[i]} className="size-7" /></span><div><h3 className="t-2 text-bleu">{n}</h3><p className="mt-1.5 text-gris">{x}</p></div></li>)}</ol></div></section>
     <section className="cadre section" id="cotation"><TeteSection titre={t.appui} /><Bento>
       <Tuile fond="clair" icone="calcul" href="/contact?objet=facultative" titre={t.cotation[0]} texte={t.cotation[1]} suite={t.cotation[2]} className="sm:col-span-6 lg:col-span-7" />

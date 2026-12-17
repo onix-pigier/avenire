@@ -1,2 +1,2 @@
-import { Silhouette } from '@/components/Chargement';
-export default Silhouette;
+import { SilhouettePage } from '@/components/Silhouettes';
+export default SilhouettePage;

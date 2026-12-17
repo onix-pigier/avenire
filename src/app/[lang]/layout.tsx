@@ -1,14 +1,15 @@
-import '@fontsource-variable/host-grotesk';
 import '../globals.css';
 import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 import { Assistant } from '@/components/Assistant';
-import { Ouverture, Progression } from '@/components/Chargement';
+import { Progression } from '@/components/Chargement';
 import { Cookies } from '@/components/Cookies';
 import { Donnees } from '@/components/Donnees';
 import { HorsLigne } from '@/components/HorsLigne';
 import { Logo } from '@/components/Logo';
 import { Nav } from '@/components/Nav';
+import { Ouverture } from '@/components/Ouverture';
 import { Pied } from '@/components/Pied';
 import { EN_LIGNE, URL_SITE } from '@/content/site';
 import { LANGUES, dico, langueDe, type Parametres } from '@/i18n';
@@ -16,6 +17,8 @@ import { Langues } from '@/i18n/Contexte';
 import { media } from '@/lib/media';
 import { suggestions } from '@/lib/savoir';
 import { compagnie } from '@/lib/seo';
+
+const police = localFont({ src: '../polices/host-grotesk.woff2', weight: '300 800', display: 'swap', variable: '--police', adjustFontFallback: 'Arial' });
 
 export const generateStaticParams = () => LANGUES.map(lang => ({ lang }));
 export async function generateMetadata({ params }: Parametres): Promise<Metadata> {
@@ -30,14 +33,13 @@ const DEJA = `try{if(sessionStorage.getItem('ouvert')||matchMedia('(prefers-redu
 export default async function Layout({ children, params }: { children: ReactNode } & Parametres) {
   const l = await langueDe(params), t = dico(l), logo = media('marque/logo.png');
   return (
-    <html lang={l} suppressHydrationWarning><body>
+    <html lang={l} className={police.variable} suppressHydrationWarning><body>
       <script dangerouslySetInnerHTML={{ __html: DEJA }} />
       <Langues l={l} t={t.commun}>
-        <Ouverture><Logo src={logo} className="h-24" /></Ouverture>
+        <Ouverture nom={t.commun.chargement}><Logo src={logo} className="h-24" /></Ouverture>
         <Progression />
         <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-white focus:px-5 focus:py-3">{t.commun.nav.contenu}</a>
-        {!EN_LIGNE && <p className="px-3 pt-1.5 text-center text-sm text-gris">{t.meta.bandeau}</p>}
-        <Nav logo={logo} bandeau={!EN_LIGNE} />
+        <Nav logo={logo} />
         <main id="contenu">{children}</main>
         <Pied l={l} />
         <Assistant suggestions={suggestions(l)} />
