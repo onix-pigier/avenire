@@ -73,11 +73,20 @@ Pour en ajouter ou en remplacer un :
 
 | Variable | Effet |
 | --- | --- |
-| `NEXT_PUBLIC_URL` | Adresse publique : adresses canoniques, plan du site, aperçus de partage |
+| `NEXT_PUBLIC_URL` | Adresse publique : adresses canoniques, plan du site, aperçus de partage. Facultative sur Vercel, qui donne son domaine de production |
 | `NEXT_PUBLIC_EN_LIGNE=1` | Autorise l'indexation et affiche la mention légale au lieu de « Maquette réalisée par onix.dev ». Seulement avec l'accord d'AVENI-RE |
 | `MAINTENANCE=1` | Toutes les pages répondent 503 avec la page de maintenance |
 | `RESEND_API_KEY`, `DEMANDE_DE`, `DEMANDE_A` | Envoi du formulaire. Sans elles, l'API répond que rien n'est parti |
 | `ANTHROPIC_API_KEY`, `ASSISTANT_MODELE` | Réponses de l'assistant rédigées par un modèle. Sans clé, recherche dans les textes du site. Ce mode n'a pas encore été testé avec une vraie clé |
+
+Les variables `NEXT_PUBLIC_…` sont lues à la compilation : après un changement dans Vercel, redéployer.
+
+## Aperçu d'un lien partagé
+
+- Partager l'adresse du domaine de production. Les adresses longues de Vercel (`…-git-main-….vercel.app`) sont protégées par connexion : une messagerie n'y voit que la page de connexion.
+- L'image est `public/partage-fr.jpg` ou `partage-en.jpg` (1200 × 630). Un article avec photo utilise la sienne.
+- WhatsApp et les autres gardent l'ancien aperçu. Pour vérifier, partager l'adresse avec `?v=2`, ou la relancer dans l'inspecteur de LinkedIn ou de Facebook.
+- Icônes : `node scripts/icones.mjs` les refait toutes à partir du logo.
 
 ## Cookies
 

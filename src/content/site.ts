@@ -1,7 +1,9 @@
 // Tout le contenu du site est ici. Source : aveni-re.com, relevé le 16 décembre 2026, sauf mention contraire.
 
 export const EN_LIGNE = process.env.NEXT_PUBLIC_EN_LIGNE === '1';
-export const URL_SITE = process.env.NEXT_PUBLIC_URL ?? 'http://localhost:3000';
+/** Adresse publique, toujours sans barre à la fin. Sans `NEXT_PUBLIC_URL`, on prend le domaine de production donné par Vercel. */
+const publique = process.env.NEXT_PUBLIC_URL || process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL || 'http://localhost:3000';
+export const URL_SITE = (/^https?:/.test(publique) ? publique : `https://${publique}`).trim().replace(/\/+$/, '');
 
 export const CONTACT = { tel: '+225 27 22 22 92 55', telLien: 'tel:+2252722229255', email: 'infos@aveni-re.com' };
 
@@ -69,14 +71,19 @@ export const CONSEIL = {
   ],
 } as const;
 
-// Fiche de notation Bloomfield (novembre 2025 à octobre 2026), en millions de FCFA.
+// Dépliant 2026, pages 3 et 4, en millions de FCFA. Pour l'exercice suivant : changer ANNEES, les valeurs, et les textes `finances` de src/i18n.
+export const ANNEES = ['2024', '2025'] as const;
 export const COMPTES = [
-  { cle: 'bilan', a2023: 53672, a2024: 61298 },
-  { cle: 'primes', a2023: 19079, a2024: 19767 },
-  { cle: 'capitaux', a2023: 13547, a2024: 17145 },
-  { cle: 'exploitation', a2023: 2195, a2024: 2969 },
-  { cle: 'net', a2023: 1999, a2024: 1576 },
+  { cle: 'primes', avant: 19767, apres: 20656 },
+  { cle: 'capitaux', avant: 17145, apres: 18720 },
+  { cle: 'net', avant: 1576, apres: 2490 },
 ] as const;
+// Non publiés pour 2025 : total du bilan et résultat d'exploitation. Derniers chiffres connus, fiche Bloomfield, fin 2024.
+export const BILAN_2024 = { bilan: 61298, exploitation: 2969 };
+
+// Dépliant 2026, page 4 : part de chaque branche dans les primes 2025, en %. Corporel et aviation arrondissent à 0 et ne sont pas affichés.
+export const PRIMES = [{ cle: 'biens', part: 45 }, { cle: 'techniques', part: 25 }, { cle: 'vie', part: 8 }, { cle: 'auto', part: 7 }, { cle: 'rc', part: 7 }, { cle: 'transport', part: 6 }, { cle: 'caution', part: 2 }] as const;
+export const RATIOS = [{ cle: 'sinistres', valeurs: [43.14, 37.94, 30.35] }, { cle: 'frais', valeurs: [13.67, 14.96, 14.38] }, { cle: 'combine', valeurs: [86.64, 80.17, 77.44] }] as const;
 
 export const CAPITAL = [
   { cle: 'assureurs', part: 60, couleur: 'var(--color-bleu)' },

@@ -16,6 +16,7 @@ const config: NextConfig = {
       { key: 'X-Content-Type-Options', value: 'nosniff' },
       { key: 'X-Frame-Options', value: 'SAMEORIGIN' }, // SAMEORIGIN : le lecteur de PDF est une iframe du site
       { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+      ...(process.env.NEXT_PUBLIC_EN_LIGNE === '1' ? [] : [{ key: 'X-Robots-Tag', value: 'noindex' }]), // couvre aussi les PDF et les images
       { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
     ],
   }, {

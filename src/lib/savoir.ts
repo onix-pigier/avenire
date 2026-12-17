@@ -1,7 +1,7 @@
 import 'server-only';
 import type { Suggestion } from '@/components/AssistantPanneau';
 import { ACTUALITES, enLangue } from '@/content/actualites';
-import { BUREAUX, CAPITAL, COMPTES, CONSEIL, CONTACT, DIRECTION, DOCUMENTS, INTERLOCUTEURS, NOTATION } from '@/content/site';
+import { BILAN_2024, BUREAUX, CAPITAL, COMPTES, CONSEIL, CONTACT, DIRECTION, DOCUMENTS, INTERLOCUTEURS, NOTATION } from '@/content/site';
 import { branches, dico, nombre, type Langue } from '@/i18n';
 
 /** Base de l'assistant, tirée des textes du site : modifier `content/` ou `i18n/` suffit à la mettre à jour. */
@@ -13,11 +13,13 @@ const SYNONYMES: Record<string, string> = {
   'violence-politique': 'pvt terrorisme terrorism emeute riot sabotage guerre war insurrection politique political', 'vie-et-caution': 'vie life caution bond surety deces epargne savings retraite pension cautionnement garantie',
 };
 const PAYS = { Abidjan: 'siege cocody cote ivoire ivory coast head', Dakar: 'senegal', Douala: 'cameroun cameroon', Tunis: 'tunisie tunisia' } as Record<string, string>;
+// Pays d'Afrique, en français et en anglais : « Couvrez-vous le Kenya ? » doit trouver la zone de couverture.
+const AFRIQUE = 'algerie algeria angola benin botswana burkina faso burundi cameroun cameroon cap vert cape verde centrafrique central african comores comoros congo rdc drc cote ivoire ivory coast djibouti egypte egypt erythree eritrea eswatini ethiopie ethiopia gabon gambie gambia ghana guinee guinea bissau kenya lesotho liberia libye libya madagascar malawi mali maroc morocco maurice mauritius mauritanie mauritania mozambique namibie namibia niger nigeria ouganda uganda rwanda senegal seychelles sierra leone somalie somalia soudan sudan tanzanie tanzania tchad chad togo tunisie tunisia zambie zambia zimbabwe';
 const liste = (x: readonly string[]) => x.join(', ');
 const bas = (s: string) => (/^\p{Lu}{2}/u.test(s) ? s : s[0].toLowerCase() + s.slice(1)); // « RH » reste en capitales
 
 function construire(l: Langue): Fiche[] {
-  const d = dico(l), c = d.commun, fr = l === 'fr', b = branches(l), n = (x: number) => nombre(l, x), compte = (k: string) => n(COMPTES.find(x => x.cle === k)!.a2024), roles = d.apropos.roles;
+  const d = dico(l), c = d.commun, fr = l === 'fr', b = branches(l), n = (x: number) => nombre(l, x), compte = (k: string) => n(COMPTES.find(x => x.cle === k)!.apres), roles = d.apropos.roles;
   const f = (titre: string, href: string, mots: string, texteFr: string, texteEn: string): Fiche => ({ titre, href, mots, texte: fr ? texteFr : texteEn });
   return [
     ...b.map(x => f(x.nom, `/souscription/${x.slug}`, `${SYNONYMES[x.slug]} capacite capacity montant garantie souscription couverture cover`,
@@ -29,12 +31,13 @@ function construire(l: Langue): Fiche[] {
     f(d.assistance.visites, '/assistance-technique', 'visite visites visit survey surveys ingenieur engineer audit inspection prevention securite safety site', 'Sur demande de la cédante, un ingénieur audite la sécurité du site, évalue sa vulnérabilité et recommande des mesures correctives.', 'At the ceding company’s request, an engineer audits the site’s safety, assesses how exposed it is and recommends corrective measures.'),
     f(d.assistance.cotation[0], '/assistance-technique#cotation', 'cotation cotations quote quotation tarif tarification price pricing prix avis technique', 'L’équipe technique analyse, structure et tarife les risques complexes : industriels, commerciaux et grands projets d’infrastructure.', 'The technical team analyses, structures and prices complex risks: industrial, commercial and major infrastructure projects.'),
     f(d.accueil.formations, '/assistance-technique#formations', 'formation formations training train course seminaire seminar webinaire webinar atelier workshop former apprendre learn', `Webinaires, séminaires et ateliers, chez vous ou dans nos locaux. Par exemple : ${liste(d.formations.slice(0, 4).map(x => bas(x[1])))}. Des formations à la carte sont possibles.`, `Webinars, seminars and workshops, at your offices or ours. For example: ${liste(d.formations.slice(0, 4).map(x => bas(x[1])))}. Tailored training is possible.`),
+    f(c.globe.couverture, '/souscription', `zone zones pays country countries region territoire territory marche market cima afrique africa african africain moyen orient middle east asie asia ${AFRIQUE}`, 'AVENI-RE couvre l’ensemble de l’Afrique, le Moyen-Orient et l’Asie. La part accordée dépend de l’étude de chaque risque.', 'AVENI-RE covers the whole of Africa, the Middle East and Asia. The share granted depends on the review of each risk.'),
     f(d.contact.bureaux, '/contact', 'bureau bureaux office offices adresse address localisation location ou where trouver find situe ville', `Quatre bureaux : ${liste(BUREAUX.map(x => `${x.ville} (${c.globe.roles[x.role]})`))}. Les adresses sont sur la page Contact.`, `Four offices: ${liste(BUREAUX.map(x => `${x.ville} (${c.globe.roles[x.role]})`))}. The addresses are on the Contact page.`),
     ...BUREAUX.map(x => { const t = `${x.ville}, ${c.globe.roles[x.role]}${fr ? ' ' : ''}: ${x.adresse}.${x.responsable ? ` ${x.responsable}.` : ''}`; return f(x.ville, '/contact', `bureau office adresse address ${PAYS[x.ville]}`, t, t); }),
     f('Contact', '/contact', 'contact contacter telephone phone appeler call numero number mail email joindre reach parler talk humain human conseiller', `Par téléphone au ${CONTACT.tel}, par e-mail à ${CONTACT.email}, ou avec le formulaire de contact.`, `By phone on ${CONTACT.tel}, by email at ${CONTACT.email}, or with the contact form.`),
     f(d.contact.interlocuteurs, '/contact', 'interlocuteur contacts francophone anglophone english french speaking zone responsable commercial', INTERLOCUTEURS.map(i => `${d.contact.domaines[i.domaine]} : ${i.nom}, ${i.email}`).join('. ') + '.', INTERLOCUTEURS.map(i => `${d.contact.domaines[i.domaine]}: ${i.nom}, ${i.email}`).join('. ') + '.'),
     f(d.finances.notation, '/finances', 'notation note rating rated bloomfield solidite solvabilite strength', `Bloomfield note AVENI-RE ${NOTATION.long} à long terme et ${NOTATION.court} à court terme. ${d.finances.notationTexte}`, `Bloomfield rates AVENI-RE ${NOTATION.long} long term and ${NOTATION.court} short term. ${d.finances.notationTexte}`),
-    f(d.finances.titre, '/finances', 'chiffre affaires primes premium premiums resultat profit bilan balance finances financier financial comptes accounts benefice etats statements revenue', `En 2024 : ${compte('primes')} millions de francs CFA de primes émises, un résultat net de ${compte('net')} millions et un bilan de ${compte('bilan')} millions.`, `In 2024: ${compte('primes')} million CFA francs of written premiums, a net profit of ${compte('net')} million and a balance sheet of ${compte('bilan')} million.`),
+    f(d.finances.titre, '/finances', 'chiffre affaires primes premium premiums resultat profit bilan balance finances financier financial comptes accounts benefice etats statements revenue', `En 2025 : ${compte('primes')} millions de francs CFA de primes émises, un résultat net de ${compte('net')} millions et ${compte('capitaux')} millions de capitaux propres. Dernier bilan publié, fin 2024 : ${n(BILAN_2024.bilan)} millions.`, `In 2025: ${compte('primes')} million CFA francs of written premiums, a net profit of ${compte('net')} million and ${compte('capitaux')} million of shareholders’ equity. Latest published balance sheet, end of 2024: ${n(BILAN_2024.bilan)} million.`),
     f(d.finances.actionnariat, '/finances', 'actionnaire actionnaires actionnariat shareholder shareholders capital social proprietaire owner owns', `${d.finances.actionnariatTexte} Répartition : ${liste(CAPITAL.map(x => `${x.part} % ${d.finances.capital[x.cle].toLowerCase()}`))}.`, `${d.finances.actionnariatTexte} Breakdown: ${liste(CAPITAL.map(x => `${x.part}% ${d.finances.capital[x.cle].toLowerCase()}`))}.`),
     f(d.apropos.direction, '/a-propos', `direction management dirige dirigent runs run leads dirigeant directeur directrice director dg ceo chief executive pdg patron boss equipe team ${liste(DIRECTION.map(x => x.nom))}`, ...(Array(2).fill(`${liste(DIRECTION.map(x => `${x.nom} (${bas(roles[x.role])})`))}.`) as [string, string])),
     f(d.gouvernance.titre, '/a-propos/gouvernance', 'gouvernance governance conseil board administration comite committee president chairman statuts statutes charte', `Le conseil d’administration est présidé par ${CONSEIL.president} et s’appuie sur deux comités : ${liste(CONSEIL.comites.map(x => bas(d.gouvernance.comites[x.cle])))}.`, `The board is chaired by ${CONSEIL.president} and relies on two committees: ${liste(CONSEIL.comites.map(x => bas(d.gouvernance.comites[x.cle])))}.`),
@@ -54,11 +57,19 @@ const indexer = (l: Langue) => construire(l).map(f => ({ f, titre: new Set(jeton
 const INDEX = { fr: indexer('fr'), en: indexer('en') };
 export const fiches = (l: Langue) => INDEX[l].map(i => i.f);
 
+// Mots de toute question d'assurance : ils ne disent pas, à eux seuls, de quoi le visiteur parle.
+const COURANTS = new Set(jetons('risque risques risk risks couvrir couvrez couvre couverture couvert cover covers covered coverage assurer assurez assure assurance assurances insure insured insurance reassurance reinsurance reassureur reinsurer garantie garanties guarantee compagnie company societe aveni besoin need cherche type types service services'));
+
 export function chercher(l: Langue, question: string, max = 2): Fiche[] {
-  // Un mot présent dans peu de fiches compte davantage.
-  const poids = (m: string) => 1 / Math.sqrt(1 + INDEX[l].filter(i => i.titre.has(m) || i.mots.has(m)).length);
-  const q = [...new Set(jetons(question))];
-  const notes = INDEX[l].map(i => ({ f: i.f, n: q.reduce((s, m) => s + (i.titre.has(m) ? 5 : i.mots.has(m) ? 4 : i.texte.has(m) ? 1 : 0) * poids(m), 0) })).filter(x => x.n >= .9).sort((a, b) => b.n - a.n);
+  const q = [...new Set(jetons(question))], connu = (m: string) => INDEX[l].some(i => i.titre.has(m) || i.mots.has(m) || i.texte.has(m));
+  const precis = q.filter(m => !COURANTS.has(m)), trouves = precis.filter(connu);
+  // « Couvrez-vous les satellites ? » : le mot qui compte n'est nulle part dans le site. Mieux vaut le dire que répondre à côté.
+  if (precis.length && trouves.length * 2 < precis.length) return [];
+  // « Quels risques couvrez-vous ? » : aucun mot précis, on donne la liste des capacités.
+  if (!precis.length) return q.length ? INDEX[l].filter(i => i.f.href === '/souscription' && i.mots.has('capacite')).map(i => i.f).slice(0, 1) : [];
+  // Un mot présent dans peu de fiches compte davantage. Les mots courants départagent, sans décider.
+  const poids = (m: string) => (COURANTS.has(m) ? .25 : 1) / Math.sqrt(1 + INDEX[l].filter(i => i.titre.has(m) || i.mots.has(m)).length);
+  const notes = INDEX[l].map(i => ({ f: i.f, n: q.reduce((x, m) => x + (i.titre.has(m) ? 5 : i.mots.has(m) ? 4 : i.texte.has(m) ? 1 : 0) * poids(m), 0) })).filter(x => x.n >= .9).sort((x, y) => y.n - x.n);
   return notes.filter(x => x.n >= notes[0].n * .6).slice(0, max).map(x => x.f);
 }
 
