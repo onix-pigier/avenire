@@ -7,3 +7,5 @@ next-env.d.ts
 
 # Notes de travail, jamais publiées
 /docs/
+
+/AGENTS.md
