@@ -10,7 +10,7 @@ export function CookiesPanneau({ ouvertParLeVisiteur, videosAcceptees, fermer }:
   const choisir = (v: boolean) => { enregistrer({ videos: v }); fermer(); };
   const bouton = 'h-13 flex-1 whitespace-nowrap rounded-full px-5 font-semibold transition-colors duration-200';
   return (
-      <section aria-labelledby="titre-cookies" className="animate-surgir fixed inset-x-3 bottom-3 z-50 max-h-[calc(100svh-24px)] overflow-y-auto rounded-tuile bg-white p-5 shadow-[0_24px_80px_#071d4966] sm:right-auto sm:w-115 lg:bottom-auto lg:left-auto lg:right-6 lg:top-32 lg:max-h-[calc(100svh-150px)] lg:p-7">
+      <section aria-labelledby="titre-cookies" className={`${ouvertParLeVisiteur ? '' : '[body:has(#proposition-langue)_&]:hidden'} animate-surgir fixed inset-x-3 bottom-3 z-50 max-h-[calc(100svh-24px)] overflow-y-auto rounded-tuile bg-white p-5 shadow-[0_24px_80px_#071d4966] sm:right-auto sm:w-115 lg:bottom-auto lg:left-auto lg:right-6 lg:top-32 lg:max-h-[calc(100svh-150px)] lg:p-7`}>
         <h2 id="titre-cookies" ref={titre} tabIndex={-1} className="t-2 flex items-center gap-3 text-bleu outline-none"><span className="grid size-11 place-items-center rounded-full bg-clair"><Icone nom="cookie" /></span>{c.titre}</h2>
         <p className="mt-3 leading-snug text-gris">{c.texte} <Lien href="/cookies" className="font-medium text-bleu underline underline-offset-4">{c.page}</Lien></p>
         {detail && <div className="mt-4 grid gap-2">

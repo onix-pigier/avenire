@@ -24,6 +24,9 @@ Le français vit à la racine (`/finances`), l'anglais sous `/en` (`/en/finances
 Dans le code, on écrit toujours l'adresse française avec `<Lien>` ou `<Bouton>` : le préfixe s'ajoute tout seul.
 Une clé absente de `en.ts` bloque la compilation.
 
+L'adresse décide toujours de la langue. Pas de géolocalisation : le pays ne dit pas la langue, et Google visite surtout depuis les États-Unis.
+Si le navigateur du visiteur est dans l'autre langue, `PropositionLangue.tsx` le lui propose une fois, sans rediriger. Son choix (ce message ou le bouton EN/FR) est gardé six mois dans `aveni_langue`. Seul effet automatique : s'il a choisi l'anglais, taper l'adresse du site ouvre `/en`.
+
 ## Charte
 
 - Bleu du logo en couleur dominante. Orange réservé à l'action principale et aux petits repères, jamais en fond de bloc.
@@ -78,7 +81,7 @@ Pour en ajouter ou en remplacer un :
 
 ## Cookies
 
-Un seul cookie du site, `aveni_choix`. YouTube n'est contacté qu'après accord.
+Deux cookies du site : `aveni_choix` (cookies) et `aveni_langue` (langue choisie). YouTube n'est contacté qu'après accord.
 Pour ajouter une mesure d'audience : une clé dans `src/lib/consentement.ts`, une ligne dans `Cookies.tsx`, une ligne dans la page `/cookies`.
 
 ## Contenus

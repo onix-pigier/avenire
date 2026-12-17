@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { MENU, type NomIcone } from '@/content/site';
 import { Lien, useChemin, useLangue } from '@/i18n/Contexte';
 import { adresse } from '@/i18n/langue';
+import { retenir } from '@/lib/preference';
 import { Logo } from './Logo';
 import { Icone } from './ui';
 
@@ -28,7 +29,7 @@ export function Nav({ logo }: { logo: string | null }) {
           </Lien>))}
       </nav>
       <div className="flex shrink-0 items-center gap-0.5 sm:gap-1.5">
-        <Link href={adresse(autre, chemin)} hrefLang={autre} lang={autre} aria-label={t.nav.langue} className="grid size-11 place-items-center rounded-full text-[15px] sm:size-12 font-semibold text-nuit transition-colors hover:bg-white lg:size-13">{autre.toUpperCase()}</Link>
+        <Link href={adresse(autre, chemin)} hrefLang={autre} lang={autre} onClick={() => retenir(autre)} aria-label={t.nav.langue} className="grid size-11 place-items-center rounded-full text-[15px] sm:size-12 font-semibold text-nuit transition-colors hover:bg-white lg:size-13">{autre.toUpperCase()}</Link>
         <Lien href="/contact" className="flex h-12 items-center whitespace-nowrap rounded-full bg-orange px-4 font-semibold min-[360px]:px-5 text-nuit transition-colors duration-200 hover:bg-bleu hover:text-white lg:h-15 lg:px-6 min-[1400px]:px-7"><span className="sm:hidden">{t.nav.soumettreCourt}</span><span className="max-sm:hidden">{t.nav.soumettre}</span></Lien>
       </div>
     </header>

@@ -3,7 +3,7 @@
 export const fr = {
   commun: {
     menu: { accueil: 'Accueil', souscription: 'Souscription', assistance: 'Assistance', apropos: 'À propos', finances: 'Finances', engagements: 'Engagements', actualites: 'Actualités', drones: 'Assurer un drone', documents: 'Documents', contact: 'Contact' },
-    nav: { principale: 'Navigation principale', mobile: 'Navigation mobile', autres: 'Autres pages', plus: 'Plus', accueil: 'AVENI-RE, accueil', soumettre: 'Soumettre un risque', soumettreCourt: 'Soumettre', langue: 'Read this page in English', contenu: 'Aller au contenu' },
+    nav: { principale: 'Navigation principale', mobile: 'Navigation mobile', autres: 'Autres pages', plus: 'Plus', accueil: 'AVENI-RE, accueil', soumettre: 'Soumettre un risque', soumettreCourt: 'Soumettre', langue: 'EN, read this page in English', contenu: 'Aller au contenu' },
     chargement: 'Chargement',
     lecteur: { absente: 'Cette page n’a pas pu se charger.', ouvrir: 'Ouvrir le PDF' },
     // Description des photos, lue par les lecteurs d'écran.
@@ -25,10 +25,12 @@ export const fr = {
       donnees: 'Vos données servent à répondre à cette demande.', savoir: 'En savoir plus', envoyer: 'Envoyer la demande', envoi: 'Envoi en cours', autre: 'Faire une autre demande', envoye: 'Demande envoyée',
       connexion: 'Connexion impossible. Rien n’est parti, votre saisie est conservée.', delai: 'Le serveur met trop de temps à répondre. Votre saisie est conservée.', reessayer: 'Réessayer',
     },
+    // Écrit dans l'autre langue : ce message s'adresse à ceux qui ne lisent pas celle-ci.
+    proposition: { texte: 'This page is also available in English', changer: 'Read in English', rester: 'Stay in French' },
     cookies: {
       titre: 'Vos choix sur les cookies', texte: 'Ce site fonctionne sans cookie publicitaire ni mesure d’audience. Seules les vidéos YouTube demandent votre accord.',
       accepter: 'Tout accepter', refuser: 'Tout refuser', choisir: 'Choisir', enregistrer: 'Enregistrer mes choix', gerer: 'Gérer les cookies', page: 'Politique de cookies',
-      necessaires: 'Nécessaires', necessairesTexte: 'Retiennent votre choix sur cette fenêtre. Toujours actifs.', videos: 'Vidéos YouTube', videosTexte: 'Permettent de lire les vidéos de la compagnie dans le site.', toujours: 'Toujours actifs',
+      necessaires: 'Nécessaires', necessairesTexte: 'Retiennent votre choix sur cette fenêtre et votre langue. Toujours actifs.', videos: 'Vidéos YouTube', videosTexte: 'Permettent de lire les vidéos de la compagnie dans le site.', toujours: 'Toujours actifs',
     },
     etats: {
       retour: 'Revenir à l’accueil', reessayer: 'Réessayer', contact: 'Nous contacter',

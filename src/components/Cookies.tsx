@@ -8,7 +8,7 @@ const Panneau = dynamic(() => import('./CookiesPanneau').then(p => p.CookiesPann
 const OUVRIR = 'aveni:cookies';
 export const GererCookies = ({ className }: { className?: string }) => <button type="button" onClick={() => dispatchEvent(new Event(OUVRIR))} className={className}>{useLangue().t.cookies.gerer}</button>;
 
-/** Le bandeau n'est téléchargé que pour un visiteur qui n'a pas encore choisi, ou qui rouvre ses choix. */
+/** Le bandeau n'est téléchargé que pour un visiteur qui n'a pas encore choisi, ou qui rouvre ses choix. Il attend que le message de langue soit réglé : un seul message à la fois. */
 export function Cookies() {
   const choix = useChoix(), [force, setForce] = useState(false), [pret, setPret] = useState(false), fermer = useCallback(() => setForce(false), []);
   useEffect(() => { const d = setTimeout(() => setPret(true), 1800), f = () => setForce(true); addEventListener(OUVRIR, f); return () => { clearTimeout(d); removeEventListener(OUVRIR, f); }; }, []);

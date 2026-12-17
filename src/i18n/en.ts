@@ -3,7 +3,7 @@ import type { Dico } from './fr';
 export const en: Dico = {
   commun: {
     menu: { accueil: 'Home', souscription: 'Underwriting', assistance: 'Support', apropos: 'About', finances: 'Financials', engagements: 'Commitments', actualites: 'News', drones: 'Insuring a drone', documents: 'Documents', contact: 'Contact' },
-    nav: { principale: 'Main navigation', mobile: 'Mobile navigation', autres: 'More pages', plus: 'More', accueil: 'AVENI-RE, home', soumettre: 'Submit a risk', soumettreCourt: 'Submit', langue: 'Lire cette page en français', contenu: 'Skip to content' },
+    nav: { principale: 'Main navigation', mobile: 'Mobile navigation', autres: 'More pages', plus: 'More', accueil: 'AVENI-RE, home', soumettre: 'Submit a risk', soumettreCourt: 'Submit', langue: 'FR, lire cette page en français', contenu: 'Skip to content' },
     chargement: 'Loading',
     lecteur: { absente: 'This page could not be loaded.', ouvrir: 'Open the PDF' },
     photos: { bouee: 'Lit navigation buoy on a calm sea at dusk', boulevard: 'Boulevard and towers of a lagoon-side business district at night', cacao: 'Ripe cocoa pods on the trunk of a cocoa tree', chantier: 'Two engineers in safety vests facing a cable-stayed bridge under construction', conseil: 'Empty boardroom overlooking the lagoon at dusk', drone: 'Inspection drone flying over farmland', entrepot: 'Warehouse fitted with a fire hose reel and extinguishers', formation: 'Training room ready for participants', foyer: 'Living room with a lamp lit at nightfall', immeuble: 'Glass office building surrounded by palm trees', navire: 'Container ship at sea, seen from above', port: 'Container ship berthed at a port terminal, with the city behind', rideaux: 'Closed metal shutters on a shopping street at sunset', visite: 'Hard hat, gloves and tablet in an industrial plant during a risk survey' },
@@ -24,10 +24,11 @@ export const en: Dico = {
       donnees: 'We use your details to answer this request.', savoir: 'Learn more', envoyer: 'Send the request', envoi: 'Sending', autre: 'Make another request', envoye: 'Request sent',
       connexion: 'No connection. Nothing was sent, and your entries are kept.', delai: 'The server is taking too long to reply. Your entries are kept.', reessayer: 'Try again',
     },
+    proposition: { texte: 'Cette page existe aussi en français', changer: 'Lire en français', rester: 'Rester en anglais' },
     cookies: {
       titre: 'Your cookie choices', texte: 'This site runs without advertising cookies or audience tracking. Only YouTube videos need your consent.',
       accepter: 'Accept all', refuser: 'Reject all', choisir: 'Choose', enregistrer: 'Save my choices', gerer: 'Manage cookies', page: 'Cookie policy',
-      necessaires: 'Necessary', necessairesTexte: 'Remember your choice in this window. Always on.', videos: 'YouTube videos', videosTexte: 'Let you play the company’s videos on this site.', toujours: 'Always on',
+      necessaires: 'Necessary', necessairesTexte: 'Remember your choice in this window and your language. Always on.', videos: 'YouTube videos', videosTexte: 'Let you play the company’s videos on this site.', toujours: 'Always on',
     },
     etats: {
       retour: 'Back to the home page', reessayer: 'Try again', contact: 'Contact us',
